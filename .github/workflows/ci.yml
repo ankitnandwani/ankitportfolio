@@ -25,3 +25,15 @@ jobs:
         run: npm run typecheck
       - name: Tests
         run: npm test
+      # The build needs the variables of the environment to be there, and not
+      # to be right: the pages are written without the secrets and the routes
+      # of the API read them when they answer. The deployment has the real
+      # ones, and the pipeline has the placeholders of `.env.example`.
+      - name: Build
+        run: |
+          cp .env.example .env.local
+          npm run build
+      # The budget reads the build that has just been made, so it comes after
+      # it. It is the same budget that the developer checks on the machine.
+      - name: Performance budget
+        run: npm run perf:budget

@@ -61,7 +61,14 @@ The project is deliberately engineered as a **single‑page, server‑rendered N
    npm run lint
    npm run typecheck
    npm run test   # runs unit, integration, and e2e suites
+   npm run build
+   npm run perf:budget   # the budget of the size of the site
    ```
+   The pipeline of `.github/workflows/ci.yml` runs exactly these commands, in
+   this order, and the build comes before the budget because the budget reads
+   the build. The pipeline holds no secret, so its step of the build copies
+   `.env.example` over `.env.local` before it builds: the variables have to be
+   there for the build and they do not have to be right.
 5. **Follow the roadmap**
    - Consult `ROADMAP.md` to see the ordered milestones.
    - Update `PROJECT_STATE.md` after each milestone is completed (the `AGENTS.md` workflow expects this).

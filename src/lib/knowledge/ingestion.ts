@@ -641,8 +641,7 @@ export async function ingestKnowledgeSources(
   };
 
   try {
-    const target =
-      store ?? (await import('../supabase.ts')).supabaseServiceRole;
+    const target = store ?? (await import('../supabase.ts')).getSupabaseServiceRoleClient();
 
     const sources: Array<[string, DocumentSpec[]]> = [
       ['project', buildProjectDocuments()],

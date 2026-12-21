@@ -2,6 +2,16 @@ import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { env } from './env.ts';
 
 /**
+ * The client of the anon key, held until it is asked for.
+ */
+let anonClient: SupabaseClient | undefined;
+
+/**
+ * The client of the service role key, held until it is asked for.
+ */
+let serviceRoleClient: SupabaseClient | undefined;
+
+/**
  * Create a Supabase client with the given key.
  * @param key The Supabase key to use for the client.
  * @returns A Supabase client instance.
@@ -13,27 +23,36 @@ function createSupabaseClient(key: string): SupabaseClient {
 /**
  * Supabase client using the anon key.
  * Suitable for read-only operations if RLS is configured appropriately.
+ *
+ * The client is made when it is asked for and not when this module is
+ * loaded. The library of Supabase refuses an address that cannot be reached,
+ * and the build of the site loads this module through the routes of the API:
+ * a build of the pipeline has no project and no secret, and the build does
+ * not need either of them. It is the same rule the client of Gemini follows,
+ * and the same one the module of the knowledge follows, which loads this one
+ * on demand.
+ *
+ * @returns The client of the anon key.
  */
-export const supabaseAnon = createSupabaseClient(env.SUPABASE_ANON_KEY);
+export function getSupabaseAnonClient(): SupabaseClient {
+  anonClient ??= createSupabaseClient(env.SUPABASE_ANON_KEY);
+
+  return anonClient;
+}
 
 /**
  * Supabase client using the service role key.
  * Has full access to the database and should only be used in trusted server-side code.
- */
-export const supabaseServiceRole = createSupabaseClient(env.SUPABASE_SERVICE_ROLE_KEY);
-
-/**
- * Helper to get the anon client.
- */
-export function getSupabaseAnonClient(): SupabaseClient {
-  return supabaseAnon;
-}
-
-/**
- * Helper to get the service role client.
+ *
+ * The client is made when it is asked for and not when this module is
+ * loaded, for the reason that is written in `getSupabaseAnonClient()`.
+ *
+ * @returns The client of the service role key.
  */
 export function getSupabaseServiceRoleClient(): SupabaseClient {
-  return supabaseServiceRole;
+  serviceRoleClient ??= createSupabaseClient(env.SUPABASE_SERVICE_ROLE_KEY);
+
+  return serviceRoleClient;
 }
 
 /**

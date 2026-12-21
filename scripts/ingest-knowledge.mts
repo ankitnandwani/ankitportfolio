@@ -78,7 +78,8 @@ async function main(): Promise<void> {
 
   let store;
   try {
-    ({ supabaseServiceRole: store } = await import('../src/lib/supabase.ts'));
+    const { getSupabaseServiceRoleClient } = await import('../src/lib/supabase.ts');
+    store = getSupabaseServiceRoleClient();
   } catch (error) {
     console.error(
       '[ingest] the Supabase client could not be created. Check that .env.local ' +

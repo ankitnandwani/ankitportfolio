@@ -61,8 +61,8 @@ interface MatchRow {
 async function resolveStore(store?: SupabaseClient): Promise<SupabaseClient> {
   if (store) return store;
 
-  const { supabaseServiceRole } = await import('../supabase.ts');
-  return supabaseServiceRole;
+  const { getSupabaseServiceRoleClient } = await import('../supabase.ts');
+  return getSupabaseServiceRoleClient();
 }
 
 /**

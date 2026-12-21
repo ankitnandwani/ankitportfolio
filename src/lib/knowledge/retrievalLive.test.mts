@@ -25,8 +25,8 @@ const hasProject =
  * Returns the service role client.
  */
 async function serviceClient(): Promise<SupabaseClient> {
-  const { supabaseServiceRole } = await import('../supabase.ts');
-  return supabaseServiceRole;
+  const { getSupabaseServiceRoleClient } = await import('../supabase.ts');
+  return getSupabaseServiceRoleClient();
 }
 
 /**

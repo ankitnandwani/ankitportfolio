@@ -37,7 +37,8 @@ function chunk<T>(items: T[], size: number): T[][] {
 async function main(): Promise<void> {
   dotenv.config({ path: '.env.local' });
 
-  const { supabaseServiceRole } = await import('../src/lib/supabase.ts');
+  const { getSupabaseServiceRoleClient } = await import('../src/lib/supabase.ts');
+  const supabaseServiceRole = getSupabaseServiceRoleClient();
   const {
     createEmbeddingService,
     EMBEDDING_DIMENSIONS,
