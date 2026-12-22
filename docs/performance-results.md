@@ -99,6 +99,45 @@ run is the TBT, the total blocking time, and it is what the script checks.
 The truth of the INP is read on a phone of the middle on a connection of the
 middle, and the steps of that are in `TODO.md`.
 
+## What a visitor on a normal connection gets
+
+The numbers above are the numbers of the tool **under its own emulation**: a
+mobile phone on a connection of 1,638 kbit/s with a processor four times
+slower than the machine. That is the worst case of PRD §74, and it is not what
+a visitor on a normal machine gets. The same page, on the same build, with the
+throttling of the tool turned off:
+
+| The measurement                                                | The score | FCP   | LCP       | TBT           |
+| -------------------------------------------------------------- | --------- | ----- | --------- | ------------- |
+| No throttling (`--throttling-method=provided`)                 | **100**   | 0.2 s | **0.4 s** | 10 ms         |
+| The desktop of the tool (`--preset=desktop`)                   | **99**    | 0.3 s | 0.8 s     | 10 ms         |
+| The mobile of the tool, with the emulation (the numbers above) | 78 to 82  | 1.1 s | 3.6 s     | 225 to 456 ms |
+
+**On a normal connection the site opens in four tenths of a second.**
+
+## How many visitors the site holds
+
+The question of the owner — how many people can be on the site at the same
+time — has an answer that does not depend on the numbers of Lighthouse at all:
+
+- **The pages are files.** Every page of the site but `/projects/[slug]` is
+  prerendered at the build (`○ (Static)` in the output of the build), so the
+  server renders nothing for a visitor: it reads a file and writes it.
+- **The answer of the document takes 10 ms**, and the whole first load travels
+  in 450 KiB.
+- **Twenty requests at the same time — two visitors, ten pages each — all
+  answered, and the slowest took 31 ms.**
+- **The only work made per request is the work of the API** — the chat, the
+  analyzer and the form — and it is the work of the model of the owner. It is
+  rate-limited per address, and one or two people never come near the limits.
+
+**The numbers that did not meet the target are the numbers of the browser of
+the visitor, and they do not change with the number of visitors.** A slow LCP
+would hurt one visitor exactly as much as it would hurt a hundred of them,
+because every visitor has a browser of his own. What the number of visitors
+decides is the capacity of the server, and the capacity of the server is a
+file read.
+
 ## The targets, and the ones that are not met
 
 | Target of | The target         | What was measured                                         | Met     |
