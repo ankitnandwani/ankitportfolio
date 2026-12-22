@@ -262,6 +262,36 @@ its code to do it. The only way to have the content in the HTML and no code in
 the first load is to write the sections as server components and to leave the
 animation to CSS, which is a change of the design and a decision of the owner.
 
+## What Lighthouse measured on the same build
+
+The numbers of the size are the ones above, and they are the size of what is
+sent. The numbers of Lighthouse are what the browser does with it, and they
+were taken on **2026-12-22**, on the production build, with the tool of
+`docs/performance-results.md`:
+
+| Route       | Performance | Accessibility | Best Practices | SEO | LCP            | CLS              | TBT           |
+| ----------- | ----------- | ------------- | -------------- | --- | -------------- | ---------------- | ------------- |
+| `/`         | 78 to 82    | 96            | 96             | 100 | about 3,600 ms | 0.0255 to 0.0394 | 328 to 456 ms |
+| `/projects` | 89          | 95            | 96             | 100 | 3,182 ms       | 0                | 225 ms        |
+| `/resume`   | 89          | 96            | 100            | 100 | 3,022 ms       | 0.0001           | 266 ms        |
+| `/contact`  | 85          | 96            | 100            | 100 | 3,285 ms       | 0                | 336 ms        |
+
+**The LCP is over the target of PRD §74 on every route**, between 3,022 ms and
+3,660 ms, where the target is 2,500 ms. The element of the LCP of the home
+page is the `<h2>` "Professional Snapshot", the main thread has 3.2 seconds of
+work, and 135 KiB of the JavaScript of the page are never used. The server is
+not the reason: the answer of the document takes 10 ms.
+
+**The performance score moves more than the gap to the target.** The same code
+was measured three times — twice on the build of the local environment and once
+on the build that carries the address of the site — and the score of the home
+page was 61, 78 and 82. The LCP is the number that can be compared between
+two machines, and the score of the performance has to be taken three times
+before it is believed.
+
+The rule of the budget holds after the whole milestone: 54 measures, 54 rules,
+0 failures.
+
 ## How the numbers are to be read
 
 - **The ceiling of the budget is a limit, not a number.** It is a little above
@@ -270,5 +300,6 @@ animation to CSS, which is a change of the design and a decision of the owner.
 - **A measure that is new is reported and is not a failure.** The budget grows
   on purpose.
 - **The numbers of the target of PRD §74 are not in this document.** LCP, CLS
-  and INP depend on the device and on the connection of the reader, and they
-  are measured with Lighthouse in M21.09 and on a real phone by the owner.
+  and INP depend on the device and on the connection of the reader. They were
+  measured with Lighthouse in M21.09 and they are in `docs/performance-results.md`,
+  and the INP is read on a real phone by the owner.

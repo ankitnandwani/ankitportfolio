@@ -18,6 +18,7 @@
     "verify:analytics": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/verifyAnalytics.mts",
     "verify:monitoring": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/verifyMonitoring.mts",
     "perf:budget": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/measurePerformance.mts",
+    "perf:lighthouse": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/measureLighthouse.mts",
     "setup:sentry": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/setupSentry.mts",
     "env:check": "node -e \"require('./src/lib/env')\""
   },
