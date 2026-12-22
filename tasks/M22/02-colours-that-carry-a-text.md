@@ -27,13 +27,15 @@ The numbers of the contrast, computed by the rule of M22.01:
 
 **The decision that needs a person.** The orange is the colour of the site, and the fix changes how it looks. The recommendation is that **the orange stays as it is for the borders and for the badges, and a second colour of the same family carries the text**: the look of the site changes the least, and the orange is still the colour the visitor sees on the card. The alternative is to darken the accent itself, which changes the look of every card of the site.
 
+**The rule of M22.01 found the muted colour as well, and it is the same finding with another colour.** The grey of the design system, `#757575`, is the colour of the tags of the projects, of the role and of the company of the testimonials and of the field of study of the resume — small text, on a surface, in both themes. It is **4.23** on the surface of the light theme, **4.41** on the panel of the cards, and **4.07**, **3.62** and **3.96** in the dark theme, where the grey of the design system is not overridden at all and the dark surface is much darker than the light one. **Eight pairs of the design system do not reach the ratio that their text needs**, and they are the orange of the site and the grey of the site.
+
 ## Requirements
 
 ### 1. The colours that carry a text are readable
 
 - Every pair of the design system that carries a text reaches **4.5**, or **3.0** when the text is large, in both themes.
-- The muted text of the design system is checked as well: `#757575` is 4.41 on the card, and it is used for the tags of the projects and of the resume.
-- The rule of M22.01 holds the change: the test of the contrast passes after the task and fails when the old colour is put back.
+- The muted text of the design system is fixed as well: `#757575` is 4.41 on the card, and it is used for the tags of the projects and of the resume, for the role of the testimonials and for the field of study of the resume.
+- The rule of M22.01 holds the change: the test of the contrast passes after the task and fails when the old colour is put back. **The number that the test writes down is eight today, and it is zero after this task.**
 
 ### 2. The colour of the site stays the colour of the site
 

@@ -29,7 +29,7 @@ The definition of done of the milestone (ROADMAP M22): **no critical accessibili
 
 | Order | Task                                                            | Depends On                                     | Parallel           |
 | ----- | --------------------------------------------------------------- | ---------------------------------------------- | ------------------ |
-| 1     | M22.01 – Put the rules of the accessibility in the repository   | M21                                            | –                  |
+| 1     | M22.01 – Put the rules of the accessibility in the repository   | M21                                            | Done (2026-12-22)  |
 | 2     | M22.02 – The colours that a text can be written on              | M22.01                                         | –                  |
 | 3     | M22.03 – The focus that is seen                                 | M22.01                                         | –                  |
 | 4     | M22.04 – The reduced motion, everywhere                         | M22.01                                         | –                  |
@@ -37,6 +37,8 @@ The definition of done of the milestone (ROADMAP M22): **no critical accessibili
 | 6     | M22.06 – The keyboard of the chat, of the palette and of forms  | M22.01                                         | Parallel with 5, 7 |
 | 7     | M22.07 – The names of the controls, the images and the headings | M22.01                                         | Parallel with 5, 6 |
 | 8     | M22.08 – The audit with axe and with a screen reader            | M22.02, M22.03, M22.04, M22.05, M22.06, M22.07 | –                  |
+
+**M22.01 is done (2026-12-22), and it changed the scope of M22.02.** The three rules are in `src/lib/accessibility/`, and the tests read them. The rule of the contrast agrees with the tool of Lighthouse to the second decimal, and it found **eight** pairs of the design system that do not reach the ratio that their text needs: the orange of the site, and **the muted text of the site**, which is too faint in the light theme on the surface and in the dark theme everywhere. The rule of the focus found **thirteen** failures, and the story of all of them is one thing: **the theme of Tailwind knows two colours of the site, and the components ask for rings of a colour that it does not know**, so the class of the ring is not generated. The rule of the motion found that the stylesheets of the site are right and that **twenty-seven components animate without asking the system**.
 
 **M22.01 comes first because every other task is judged against the rules it writes.** The rules are held by the tests of the repository, the same way the rules of the size, of the fonts, of the pictures and of the cache are held by the tests of M21: the rule of the contrast is a computation, the rule of the focus reads the source, and the rule of the motion reads the stylesheet. **M22.02, M22.03 and M22.04 are the three fixes that the rules hold**, and they touch three different sets of files, so they may be worked on in parallel once M22.01 is done. **M22.05, M22.06 and M22.07 are three surfaces of the same site**, and they may also be worked on in parallel. **M22.08 is the last one**, because it measures what the seven tasks before it changed.
 
@@ -65,6 +67,15 @@ The definition of done of the milestone (ROADMAP M22): **no critical accessibili
 | The accessibility is not sacrificed for the visual effect | PRD §108              | M22.01, M22.02, M22.03 | Covered — the rules hold the contrast and the focus, the two things that are given up first  |
 | The Lighthouse accessibility stays 95 or more             | PRD §108              | M22.08                 | Covered                                                                                      |
 | The performance is not sacrificed for the accessibility   | PRD §108              | M22.02, M22.03, M22.04 | Covered — the rules of this milestone read the source and not the size of the build          |
+
+## What the repository holds after M22.01
+
+- **The rules of the accessibility are in the repository.** `src/lib/accessibility/` holds the rule of the contrast, the rule of the focus and the rule of the motion, and the reading of the source that the two rules of the source share
+- **The rule of the contrast is a computation.** The ratio of WCAG 2.2 is computed in the repository and it agrees with the tool of Lighthouse to the second decimal: the orange of the site on the panel of the cards is 2.67 in both
+- **The rule of the focus reads the site.** It finds the thirteen failures of the focus of today, and the story of all of them is that the theme of Tailwind knows two colours and the components ask for rings of a third one
+- **The rule of the motion reads the site.** It finds that the stylesheets honour the reduced motion and that twenty-seven components animate without asking the system
+- **The state of the site is written down in the tests.** The suite is green, and the numbers of the failures of today are what the tasks that follow change
+- 30 tests added. The whole suite: 858 tests with 852 pass, 0 fail and 6 skipped; lint clean with 0 errors and the same 58 warnings; typecheck clean; the build succeeds; the budget of the size holds with 54 measures, 54 rules and 0 failures
 
 ## What the repository holds after M22
 
