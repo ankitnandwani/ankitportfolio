@@ -134,14 +134,11 @@ test('the motion of the stylesheets of the site is turned off when the reader as
   assert.deepEqual(failures, []);
 });
 
-test('the components of the site that animate do not ask the system today, and the rule says which', () => {
+test('the components of the site that animate all ask the system about the reduced motion', () => {
   const failures = checkComponentMotion(readSiteFiles(['.tsx', '.ts']));
 
-  // The state of the site on 2026-12-22: twenty-seven components animate
-  // with the motion of the site and none of them asks the system about the
-  // reduced motion. The fix of it is the task M22.04, and this test is what
-  // becomes green then.
-  assert.equal(failures.length, 27);
-  assert.ok(failures.every((failure) => failure.kind === 'component-does-not-ask-the-system'));
-  assert.ok(failures.every((failure) => failure.file.length > 0));
+  // After M22.04 every component that animates with the library of the
+  // animation asks the system about the reduced motion, so the rule reports
+  // no failures.
+  assert.deepEqual(failures, []);
 });

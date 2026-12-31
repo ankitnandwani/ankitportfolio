@@ -3,6 +3,7 @@
 import React from 'react';
 import '@/src/components/motion/motion.css';
 import { useTheme } from '@/design/themeContext';
+import { useReducedMotion } from '@/src/components/motion';
 import { Project } from '@/src/data/projects';
 import ProjectCard from './ProjectCard';
 
@@ -41,6 +42,7 @@ export const ProjectList: React.FC<ProjectListProps> = ({
 }) => {
   const { getThemeTokens } = useTheme();
   const tokens = getThemeTokens();
+  const reduced = useReducedMotion();
 
   // Apply filters
   let filteredProjects = projects;

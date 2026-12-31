@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { motion } from '@/src/components/motion';
+import React from 'react';
+import { motion, useReducedMotion } from '@/src/components/motion';
 import { achievementsData, AchievementsData } from '@/src/data/achievements';
 import { AchievementCard } from './AchievementCard';
 import { useTheme } from '@/design/themeContext';
@@ -29,23 +29,7 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
   const { getThemeTokens } = useTheme();
   const tokens = getThemeTokens();
 
-  // Hook to detect if user prefers reduced motion
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    }
-    return false;
-  });
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handleChange = (event: MediaQueryListEvent) => {
-      setPrefersReducedMotion(event.matches);
-    };
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
+  const reduced = useReducedMotion();
 
   // Filter and limit data if needed
   let displayData = data;
@@ -92,14 +76,14 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
         {/* Achievements Grid */}
         <motion.div
           className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
-          initial={prefersReducedMotion ? undefined : containerVariants.hidden}
-          animate={prefersReducedMotion ? undefined : containerVariants.show}
+          initial={reduced ? undefined : containerVariants.hidden}
+          animate={reduced ? undefined : containerVariants.show}
         >
           {displayData.map((achievement) => (
             <motion.div
               key={achievement.id}
-              initial={prefersReducedMotion ? undefined : itemVariants.hidden}
-              animate={prefersReducedMotion ? undefined : itemVariants.show}
+              initial={reduced ? undefined : itemVariants.hidden}
+              animate={reduced ? undefined : itemVariants.show}
             >
               <AchievementCard achievement={achievement} />
             </motion.div>

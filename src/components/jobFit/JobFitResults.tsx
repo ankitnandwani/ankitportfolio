@@ -5,6 +5,7 @@ import { useTheme } from '@/design/themeContext';
 import { coloursOf } from '@/design/themes/colours';
 import '@/src/components/motion/motion.css';
 import { AlignmentBars } from './AlignmentBars';
+import { useReducedMotion } from '@/src/components/motion';
 import { Card } from '@/src/components/ui/Card';
 import { PRIVACY_NOTICE, AI_DISCLAIMER } from './notices';
 import { getSiteHost } from '@/src/siteConfig';
@@ -33,10 +34,7 @@ export function JobFitResults({
 }: JobFitResultsProps) {
   const { theme } = useTheme();
   const colours = coloursOf(theme);
-  const prefersReducedMotion = React.useMemo(
-    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    []
-  );
+  const reduced = useReducedMotion();
 
   // Track CTA clicks using client-side analytics
   const trackCtaClick = async (ctaType: 'resume' | 'linkedin' | 'email', targetDomain: string) => {
@@ -189,7 +187,7 @@ export function JobFitResults({
     borderRadius: 9999,
     cursor: 'pointer',
     textDecoration: 'none',
-    transition: prefersReducedMotion
+    transition: reduced
       ? 'none'
       : 'background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease',
     boxShadow: theme === 'dark'

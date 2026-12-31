@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import '@/src/components/motion/motion.css';
 import { Card } from '@/src/components/ui/Card';
+import { useReducedMotion } from '@/src/components/motion';
 import { Project } from '@/src/data/projects';
 import { fetchGitHubRepoData } from '@/src/lib/githubService';
 import type { GitHubRepoData } from '@/src/lib/types';
@@ -59,6 +60,7 @@ export default function ProjectCard({
   const accentColor = tokens.colors.accent;
 
   const borderColor = project.featured ? accentColor : primaryColor;
+  const reduced = useReducedMotion();
 
   return (
     <article

@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { motion } from '@/src/components/motion';
+import React from 'react';
+import { motion, useReducedMotion } from '@/src/components/motion';
 import { Card } from '@/src/components/ui/Card';
 import { useTheme } from '@/design/themeContext';
 import { Testimonial } from '@/src/data/testimonials';
@@ -24,23 +24,7 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({
   const { getThemeTokens } = useTheme();
   const tokens = getThemeTokens();
 
-  // Hook to detect if user prefers reduced motion
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    }
-    return false;
-  });
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handleChange = (event: MediaQueryListEvent) => {
-      setPrefersReducedMotion(event.matches);
-    };
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
+  const reduced = useReducedMotion();
 
   const textColor = tokens.colors.text;
   const bgColor = tokens.colors.background;
@@ -72,11 +56,11 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({
 
   return (
     <motion.article
-      initial={prefersReducedMotion ? undefined : entranceVariant.initial}
-      animate={prefersReducedMotion ? undefined : entranceVariant.animate}
-      whileHover={prefersReducedMotion ? undefined : hoverVariant.whileHover}
-      whileTap={prefersReducedMotion ? undefined : hoverVariant.whileTap}
-      whileFocus={prefersReducedMotion ? undefined : focusVariant.whileFocus}
+      initial={reduced ? undefined : entranceVariant.initial}
+      animate={reduced ? undefined : entranceVariant.animate}
+      whileHover={reduced ? undefined : hoverVariant.whileHover}
+      whileTap={reduced ? undefined : hoverVariant.whileTap}
+      whileFocus={reduced ? undefined : focusVariant.whileFocus}
       tabIndex={0}
       className={`w-full flex flex-col justify-between p-4 sm:p-5 md:p-6 transition-all ${className}`}
     >

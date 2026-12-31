@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect, KeyboardEvent } from 'react';
 import { useClickOutside } from '@/src/hooks/useClickOutside';
-import { motion, AnimatePresence } from '@/src/components/motion';
+import { motion, AnimatePresence, useReducedMotion } from '@/src/components/motion';
 import { COMMAND_ITEMS } from './commandItems';
 import { CommandItem } from './types';
 
@@ -63,6 +63,7 @@ export const CommandPaletteDialog = ({ onClose, className = '' }: CommandPalette
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const paletteRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const reduced = useReducedMotion();
 
   // Compute filtered items based on search term
   const getFilteredItems = (term: string) => {
@@ -168,7 +169,7 @@ export const CommandPaletteDialog = ({ onClose, className = '' }: CommandPalette
               ref={paletteRef}
               className={`max-w-2xl w-full max-h-[80vh] ${className}`}
               variants={paletteVariants}
-              initial="closed"
+              initial={reduced ? 'open' : 'closed'}
               animate="open"
               onKeyDown={handleKeyDown}
               tabIndex={-1} // Make div focusable for keyboard events

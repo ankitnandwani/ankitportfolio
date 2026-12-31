@@ -6,11 +6,11 @@
 
 ## Current Milestone
 
-- M22 – Accessibility (ROADMAP Milestone 22). The task specifications are written (see tasks/M22/), eight of them: M22.01, M22.02, M22.03, M22.04, M22.05, M22.06, M22.07 and M22.08. **M22.01 and M22.02 are implemented and verified; M22.03 is implemented with automated checks green, and its complete keyboard walkthrough remains.** Five later tasks are waiting. The target is WCAG 2.2 AA of PRD §71, and the definition of done is no critical accessibility violation. The first finding, the contrast of the orange of the design system, is fixed: the accessibility score is 100 on the six pages of the site and the audit of the contrast of Lighthouse passes on all of them. The milestone before it, M21 – Performance Optimisation, is implemented and verified and is complete: the owner accepted its numbers on 2026-12-22, because the site opens well for the traffic it will have — the pages are prerendered files, the answer of the document takes 10 ms, and on a normal connection the home page has a performance score of 100 and an LCP of 0.4 s
+- M22 – Accessibility (ROADMAP Milestone 22). The task specifications are written (see tasks/M22/), eight of them: M22.01, M22.02, M22.03, M22.04, M22.05, M22.06, M22.07 and M22.08. **M22.01 and M22.02 are implemented and verified; M22.03 is implemented with automated checks green, and its complete keyboard walkthrough remains; M22.04 is implemented with automated checks green, and its manual browser check remains.** Four later tasks are waiting. The target is WCAG 2.2 AA of PRD §71, and the definition of done is no critical accessibility violation. The first finding, the contrast of the orange of the design system, is fixed: the accessibility score is 100 on the six pages of the site and the audit of the contrast of Lighthouse passes on all of them. The milestone before it, M21 – Performance Optimisation, is implemented and verified and is complete: the owner accepted its numbers on 2026-12-22, because the site opens well for the traffic it will have — the pages are prerendered files, the answer of the document takes 10 ms, and on a normal connection the home page has a performance score of 100 and an LCP of 0.4 s
 
 ## Next Task
 
-- M22.03 – The focus that is seen (implementation complete and automated verification green; manual keyboard walkthrough pending — requires a browser, which this environment does not have)
+- M22.04 – The reduced motion, everywhere (implementation complete and automated checks green; manual browser check with system set to "reduce motion" pending — requires a browser, which this environment does not have). M22.03's manual keyboard walkthrough is pending for the same reason.
 
 ## Status
 

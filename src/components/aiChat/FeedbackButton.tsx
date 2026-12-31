@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useCallback } from 'react';
-import { motion, AnimatePresence } from '@/src/components/motion';
+import { motion, AnimatePresence, useReducedMotion } from '@/src/components/motion';
 
 interface FeedbackButtonProps {
   /** Unique ID of the message this feedback is for */
@@ -34,6 +34,7 @@ export function FeedbackButton({
   const [comment, setComment] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const reduced = useReducedMotion();
 
   const isDark = theme === 'dark';
   const primaryColor = isDark ? '#64B5F6' : '#1565C0';
@@ -105,8 +106,8 @@ export function FeedbackButton({
   if (submitted && rating === 'up') {
     return (
       <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
+        initial={reduced ? {} : { opacity: 0, scale: 0.9 }}
+        animate={reduced ? {} : { opacity: 1, scale: 1 }}
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -137,8 +138,8 @@ export function FeedbackButton({
   if (submitted && rating === 'down' && !showComment) {
     return (
       <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
+        initial={reduced ? {} : { opacity: 0, scale: 0.9 }}
+        animate={reduced ? {} : { opacity: 1, scale: 1 }}
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -169,10 +170,10 @@ export function FeedbackButton({
         {!submitted && (
           <motion.div
             key="buttons"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
+            initial={reduced ? {} : { opacity: 0, y: 10 }}
+            animate={reduced ? {} : { opacity: 1, y: 0 }}
+            exit={reduced ? {} : { opacity: 0, y: -10 }}
+            transition={{ duration: reduced ? 0 : 0.2 }}
             style={{ display: 'flex', gap: 4 }}
           >
             <button
@@ -227,10 +228,10 @@ export function FeedbackButton({
           <motion.form
             key="comment"
             onSubmit={handleCommentSubmit}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
+            initial={reduced ? {} : { opacity: 0, y: 10 }}
+            animate={reduced ? {} : { opacity: 1, y: 0 }}
+            exit={reduced ? {} : { opacity: 0, y: -10 }}
+            transition={{ duration: reduced ? 0 : 0.2 }}
             style={{ display: 'flex', gap: 8, width: '100%' }}
           >
             <textarea

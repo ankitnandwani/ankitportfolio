@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { motion } from '@/src/components/motion';
+import React from 'react';
+import { motion, useReducedMotion } from '@/src/components/motion';
 import { achievementsData, Achievement } from '@/src/data/achievements';
 import { AchievementCard } from '@/src/components/achievements/AchievementCard';
 import { useTheme } from '@/design/themeContext';
@@ -24,23 +24,7 @@ export const ResumeAchievements: React.FC<ResumeAchievementsProps> = ({
   const { getThemeTokens } = useTheme();
   const tokens = getThemeTokens();
 
-  // Hook to detect if user prefers reduced motion
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    }
-    return false;
-  });
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handleChange = (event: MediaQueryListEvent) => {
-      setPrefersReducedMotion(event.matches);
-    };
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
+  const reduced = useReducedMotion();
 
   // Animation variants
   const containerVariants = {
@@ -68,8 +52,8 @@ export const ResumeAchievements: React.FC<ResumeAchievementsProps> = ({
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
-          initial={prefersReducedMotion ? undefined : containerVariants.hidden}
-          animate={prefersReducedMotion ? undefined : containerVariants.show}
+          initial={reduced ? undefined : containerVariants.hidden}
+          animate={reduced ? undefined : containerVariants.show}
         >
           <h2
             style={{ color: tokens.colors.text }}
@@ -81,16 +65,16 @@ export const ResumeAchievements: React.FC<ResumeAchievementsProps> = ({
 
         {/* Achievements Content */}
         <motion.div
-          initial={prefersReducedMotion ? undefined : textVariants.hidden}
-          animate={prefersReducedMotion ? undefined : textVariants.show}
+          initial={reduced ? undefined : textVariants.hidden}
+          animate={reduced ? undefined : textVariants.show}
         >
           {data.length > 0 ? (
             <div className="space-y-6">
               {data.map((achievement) => (
                 <motion.div
                   key={achievement.id}
-                  initial={prefersReducedMotion ? undefined : entryVariants.hidden}
-                  animate={prefersReducedMotion ? undefined : entryVariants.show}
+                  initial={reduced ? undefined : entryVariants.hidden}
+                  animate={reduced ? undefined : entryVariants.show}
                 >
                   <AchievementCard achievement={achievement} />
                 </motion.div>

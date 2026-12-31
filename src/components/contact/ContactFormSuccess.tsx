@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { motion } from '@/src/components/motion';
+import { motion, useReducedMotion } from '@/src/components/motion';
 import { Button } from '@/src/components/ui/Button';
 
 interface ContactFormSuccessProps {
@@ -16,10 +16,7 @@ interface ContactFormSuccessProps {
  * to send another message. Respects reduced motion preferences.
  */
 export function ContactFormSuccess({ theme, onSendAnother }: ContactFormSuccessProps) {
-  const prefersReducedMotion = React.useMemo(
-    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    []
-  );
+  const reduced = useReducedMotion();
 
   const containerStyle: React.CSSProperties = {
     display: 'flex',
@@ -62,10 +59,10 @@ export function ContactFormSuccess({ theme, onSendAnother }: ContactFormSuccessP
 
   return (
     <motion.div
-      initial={prefersReducedMotion ? {} : { opacity: 0, y: 20 }}
-      animate={prefersReducedMotion ? {} : { opacity: 1, y: 0 }}
-      exit={prefersReducedMotion ? {} : { opacity: 0, y: -20 }}
-      transition={{ duration: prefersReducedMotion ? 0 : 0.3 }}
+      initial={reduced ? {} : { opacity: 0, y: 20 }}
+      animate={reduced ? {} : { opacity: 1, y: 0 }}
+      exit={reduced ? {} : { opacity: 0, y: -20 }}
+      transition={{ duration: reduced ? 0 : 0.3 }}
       style={containerStyle}
       role="status"
       aria-live="polite"

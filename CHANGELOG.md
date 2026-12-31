@@ -1,9 +1,10 @@
-## Unreleased – M22.03 in progress
+## Unreleased – M22.04 in progress
 - Implemented the shared keyboard focus indicator in `app/globals.css`: one `:focus-visible` outline, two pixels wide, with a two-pixel offset and theme-specific primary colours that exceed 3:1 contrast on the background and surface.
 - Removed local focus rings and outline-removal utilities from controls and links. Added an explicit focused skip-link reveal style because the custom `.sr-only` rule overrode the previous Tailwind utility.
 - Extended the focus rule tests to check the single outline, contrast across all four theme surfaces, the whole source tree, and the missing-rule/removal regression. The full suite passes: 872 tests pass, 0 fail, 6 skipped.
 - Automated verification green: lint clean (0 errors, 58 pre-existing warnings), typecheck clean, production build succeeds.
 - The full keyboard walkthrough, direct chat and palette focus checks remain pending: they require a browser, which this environment does not have.
+- Implemented M22.04 – The reduced motion, everywhere: the motion module (`src/components/motion/`) now exports `useReducedMotion`, and all 27 components that import the animation library (including `app/design-system/page-client.tsx`) ask the system via `useReducedMotion()` and turn their animations off when the reader asks for less motion, replacing per-component `window.matchMedia` detection. The stylesheets (`app/globals.css`, `src/components/motion/motion.css`) already turn every animation and transition off under `prefers-reduced-motion: reduce`, and the card tilt library (`@cred/neopop-web`) reads the system media query itself. The motion rule reports zero failures across the site. The full suite passes (872 tests, 0 fail, 6 skipped), lint is clean (0 errors), typecheck is clean, and the production build succeeds. The manual browser check with the system set to "reduce motion" remains pending: this environment has no browser.
 
 ## [0.1.168] - 2026-12-22
 - Implemented M22.01 – Put the rules of the accessibility in the repository

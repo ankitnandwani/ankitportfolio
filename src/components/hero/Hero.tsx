@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { motion } from '@/src/components/motion';
+import { motion, useReducedMotion } from '@/src/components/motion';
 import { Button } from '@/src/components/ui/Button';
 import { Card } from '@/src/components/ui/Card';
 import { useTheme } from '@/design/themeContext';
@@ -23,23 +23,7 @@ export const Hero = ({ className = '' }: HeroProps) => {
   // Get text color from tokens (adapts to light/dark mode)
   const textColor = tokens.colors.text;
 
-  // Hook to detect if user prefers reduced motion
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    }
-    return false;
-  });
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handleChange = (event: MediaQueryListEvent) => {
-      setPrefersReducedMotion(event.matches);
-    };
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
+  const reduced = useReducedMotion();
 
   // Define animation variants
   const floatVariantY = {
@@ -131,35 +115,35 @@ export const Hero = ({ className = '' }: HeroProps) => {
         <motion.div 
           className="absolute top-10 left-10 w-6 h-6 rounded-full"
           style={{ backgroundColor: tokens.colors.primary, opacity: 0.2 }}
-          initial={prefersReducedMotion ? undefined : floatVariantY.initial}
-          animate={prefersReducedMotion ? undefined : floatVariantY.animate}
+          initial={reduced ? undefined : floatVariantY.initial}
+          animate={reduced ? undefined : floatVariantY.animate}
         />
         <motion.div 
           className="absolute top-20 right-10 w-8 h-8 rounded-full"
           style={{ backgroundColor: tokens.colors.accent, opacity: 0.15 }}
-          initial={prefersReducedMotion ? undefined : floatVariantYUp.initial}
-          animate={prefersReducedMotion ? undefined : floatVariantYUp.animate}
+          initial={reduced ? undefined : floatVariantYUp.initial}
+          animate={reduced ? undefined : floatVariantYUp.animate}
         />
         {/* Hide bottom-left token on mobile */}
         <motion.div 
           className={`absolute bottom-10 left-20 w-7 h-7 rounded-full hidden md:block`}
           style={{ backgroundColor: tokens.colors.primary, opacity: 0.15 }}
-          initial={prefersReducedMotion ? undefined : floatVariantX.initial}
-          animate={prefersReducedMotion ? undefined : floatVariantX.animate}
+          initial={reduced ? undefined : floatVariantX.initial}
+          animate={reduced ? undefined : floatVariantX.animate}
         />
         {/* Hide bottom-right token on mobile */}
         <motion.div 
           className={`absolute bottom-20 right-20 w-5 h-5 hidden md:block`}
           style={{ backgroundColor: tokens.colors.accent, opacity: 0.1 }}
-          initial={prefersReducedMotion ? undefined : floatVariantRotate.initial}
-          animate={prefersReducedMotion ? undefined : floatVariantRotate.animate}
+          initial={reduced ? undefined : floatVariantRotate.initial}
+          animate={reduced ? undefined : floatVariantRotate.animate}
         />
       </div>
       {/* Foreground layer - main content */}
       <div className="relative flex-1 w-full flex items-center justify-center px-4">
         <motion.div
-          initial={prefersReducedMotion ? undefined : entranceVariant.initial}
-          animate={prefersReducedMotion ? undefined : entranceVariant.animate}
+          initial={reduced ? undefined : entranceVariant.initial}
+          animate={reduced ? undefined : entranceVariant.animate}
         >
           <Card
             elevation="md"
@@ -215,7 +199,7 @@ export const Hero = ({ className = '' }: HeroProps) => {
             <div className="mt-6 flex flex-col sm:flex-row gap-4 w-full">
               <Link href="/work" prefetch>
                 <motion.div
-                  whileHover={prefersReducedMotion ? undefined : hoverVariant.whileHover}
+                  whileHover={reduced ? undefined : hoverVariant.whileHover}
                   className="w-full md:w-auto"
                 >
                   <Button variant="primary" size="lg">
@@ -225,7 +209,7 @@ export const Hero = ({ className = '' }: HeroProps) => {
               </Link>
               <Link href="/ask-ai" prefetch>
                 <motion.div
-                  whileHover={prefersReducedMotion ? undefined : hoverVariant.whileHover}
+                  whileHover={reduced ? undefined : hoverVariant.whileHover}
                   className="w-full md:w-auto"
                 >
                   <Button variant="primary" size="lg">

@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { motion } from '@/src/components/motion';
+import React from 'react';
+import { motion, useReducedMotion } from '@/src/components/motion';
 import { careerTimelineData, CareerTimelineEntry } from '@/src/data/careerTimeline';
 import { Card } from '@/src/components/ui/Card';
 import { useTheme } from '@/design/themeContext';
@@ -24,23 +24,7 @@ export const ResumeExperience: React.FC<ResumeExperienceProps> = ({
   const { getThemeTokens } = useTheme();
   const tokens = getThemeTokens();
 
-  // Hook to detect if user prefers reduced motion
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    }
-    return false;
-  });
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handleChange = (event: MediaQueryListEvent) => {
-      setPrefersReducedMotion(event.matches);
-    };
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
+  const reduced = useReducedMotion();
 
   // Animation variants
   const containerVariants = {
@@ -64,8 +48,8 @@ export const ResumeExperience: React.FC<ResumeExperienceProps> = ({
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
-          initial={prefersReducedMotion ? undefined : containerVariants.hidden}
-          animate={prefersReducedMotion ? undefined : containerVariants.show}
+          initial={reduced ? undefined : containerVariants.hidden}
+          animate={reduced ? undefined : containerVariants.show}
         >
           <h2
             style={{ color: tokens.colors.text }}
@@ -78,14 +62,14 @@ export const ResumeExperience: React.FC<ResumeExperienceProps> = ({
         {/* Experience Timeline */}
         <motion.div
           className="space-y-6"
-          initial={prefersReducedMotion ? undefined : containerVariants.hidden}
-          animate={prefersReducedMotion ? undefined : containerVariants.show}
+          initial={reduced ? undefined : containerVariants.hidden}
+          animate={reduced ? undefined : containerVariants.show}
         >
           {data.map((entry) => (
             <motion.div
               key={entry.company + entry.role + entry.startDate}
-              initial={prefersReducedMotion ? undefined : itemVariants.hidden}
-              animate={prefersReducedMotion ? undefined : itemVariants.show}
+              initial={reduced ? undefined : itemVariants.hidden}
+              animate={reduced ? undefined : itemVariants.show}
             >
               <Card
                 elevation="md"

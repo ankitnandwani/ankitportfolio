@@ -4,7 +4,7 @@ import { useTheme } from '@/design/themeContext';
 import { ResponsiveContainer } from '@/src/components/layout';
 
 import { motionVariants } from '@/design/motion';
-import { motion } from '@/src/components/motion';
+import { motion, useReducedMotion } from '@/src/components/motion';
 import { Button } from '@/src/components/ui/Button';
 import { Card } from '@/src/components/ui/Card';
 import { Badge } from '@/src/components/ui/Badge';
@@ -13,6 +13,7 @@ import { geistMono } from '@/src/lib/fonts';
 export default function DesignSystemShowcaseClient() {
   const { theme, toggleTheme, getThemeTokens } = useTheme();
   const currentTokens = getThemeTokens();
+  const reduced = useReducedMotion();
 
   return (
     <div
@@ -193,14 +194,14 @@ export default function DesignSystemShowcaseClient() {
             <h2 className="text-2xl font-semibold mb-6">Motion Presets</h2>
             <div className="space-y-6">
               <motion.div
-                whileTap={motionVariants.scaleTap}
-                initial={motionVariants.fadeIn.initial}
-                animate={motionVariants.fadeIn.animate}
-                exit={motionVariants.fadeIn.exit}
+                whileTap={reduced ? undefined : motionVariants.scaleTap}
+                initial={reduced ? undefined : motionVariants.fadeIn.initial}
+                animate={reduced ? undefined : motionVariants.fadeIn.animate}
+                exit={reduced ? undefined : motionVariants.fadeIn.exit}
                 className="w-48 h-48 bg-primary/20 flex items-center justify-center rounded-lg transition-all duration-500"
               >
                 <motion.button
-                  whileTap={motionVariants.scaleTap}
+                  whileTap={reduced ? undefined : motionVariants.scaleTap}
                   className="px-4 py-2 bg-primary text-white rounded hover:bg-primary/80 transition-colors"
                 >
                   Tap Me

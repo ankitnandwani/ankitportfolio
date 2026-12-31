@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useCallback } from 'react';
-import { motion, AnimatePresence } from '@/src/components/motion';
+import { motion, AnimatePresence, useReducedMotion } from '@/src/components/motion';
 import { useTheme } from '@/design/themeContext';
 import type { ChatMessage } from './hooks/useChatState';
 import { ChatMessageComponent } from './ChatMessage';
@@ -56,10 +56,7 @@ export function ChatPanel({
   const { theme } = useTheme();
   const panelRef = useRef<HTMLDivElement>(null);
   const previousActiveElement = useRef<HTMLElement | null>(null);
-  const prefersReducedMotion = React.useMemo(
-    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    []
-  );
+  const reduced = useReducedMotion();
 
   const isMobile = React.useMemo(() => {
     if (typeof window === 'undefined') return false;
@@ -199,7 +196,7 @@ export function ChatPanel({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
+          transition={{ duration: reduced ? 0 : 0.2 }}
           onClick={onClose}
           aria-hidden="true"
         />
@@ -217,8 +214,8 @@ export function ChatPanel({
         animate={isMobile ? { y: 0 } : { opacity: 1, scale: 1, y: 0 }}
         exit={isMobile ? { y: '100%' } : { opacity: 0, scale: 0.95, y: 20 }}
         transition={{
-          duration: prefersReducedMotion ? 0 : 0.3,
-          type: prefersReducedMotion ? undefined : 'spring',
+          duration: reduced ? 0 : 0.3,
+          type: reduced ? undefined : 'spring',
           stiffness: 260,
           damping: 25,
         }}

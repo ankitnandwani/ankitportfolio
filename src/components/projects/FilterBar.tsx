@@ -3,6 +3,7 @@
 import React from 'react';
 import '@/src/components/motion/motion.css';
 import { Button } from '@/src/components/ui/Button';
+import { useReducedMotion } from '@/src/components/motion';
 import type { ComponentProps } from 'react';
 
 export interface FilterBarOptions {
@@ -35,6 +36,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   options,
   className = '',
 }) => {
+  const reduced = useReducedMotion();
   return (
     <div
       role="radiogroup"

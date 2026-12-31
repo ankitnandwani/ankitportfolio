@@ -17,5 +17,5 @@
  */
 
 // The parts of the library that the site uses.
-export { motion, AnimatePresence } from 'framer-motion';
+export { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 export type { HTMLMotionProps } from 'framer-motion';

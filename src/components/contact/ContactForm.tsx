@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useCallback, useRef, useEffect, FormEvent } from 'react';
-import { motion, AnimatePresence } from '@/src/components/motion';
+import { AnimatePresence, useReducedMotion } from '@/src/components/motion';
 import { useTheme } from '@/design/themeContext';
 import { Button } from '@/src/components/ui/Button';
 import { Input } from '@/src/components/ui/Input';
@@ -83,10 +83,7 @@ const FIELD_ORDER: FormFieldName[] = ['name', 'email', 'company', 'message'];
 
 export function ContactForm({ onSubmit }: ContactFormProps) {
   const { theme } = useTheme();
-  const prefersReducedMotion = React.useMemo(
-    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    []
-  );
+  const reduced = useReducedMotion();
 
   const [formState, setFormState] = useState<FormState>({
     values: INITIAL_VALUES,

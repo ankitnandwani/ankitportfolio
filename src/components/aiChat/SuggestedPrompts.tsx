@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { motion } from '@/src/components/motion';
+import { motion, useReducedMotion } from '@/src/components/motion';
 
 interface SuggestedPromptsProps {
   prompts: string[];
@@ -17,10 +17,7 @@ interface SuggestedPromptsProps {
  * Uses staggered entrance animation.
  */
 export function SuggestedPrompts({ prompts, onPromptClick, theme }: SuggestedPromptsProps) {
-  const prefersReducedMotion = React.useMemo(
-    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    []
-  );
+  const reduced = useReducedMotion();
 
   const containerStyle: React.CSSProperties = {
     padding: '0 16px 16px',
@@ -58,7 +55,7 @@ export function SuggestedPrompts({ prompts, onPromptClick, theme }: SuggestedPro
     textAlign: 'left',
     width: '100%',
     cursor: 'pointer',
-    transition: prefersReducedMotion
+    transition: reduced
       ? 'none'
       : 'background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease',
   };
@@ -72,19 +69,19 @@ export function SuggestedPrompts({ prompts, onPromptClick, theme }: SuggestedPro
             key={prompt}
             onClick={() => onPromptClick(prompt)}
             style={promptButtonStyle}
-            initial={prefersReducedMotion ? {} : { opacity: 0, y: 10 }}
-            animate={prefersReducedMotion ? {} : { opacity: 1, y: 0 }}
+            initial={reduced ? {} : { opacity: 0, y: 10 }}
+            animate={reduced ? {} : { opacity: 1, y: 0 }}
             transition={{
-              duration: prefersReducedMotion ? 0 : 0.3,
-              delay: prefersReducedMotion ? 0 : index * 0.1,
-              type: prefersReducedMotion ? undefined : 'spring',
+              duration: reduced ? 0 : 0.3,
+              delay: reduced ? 0 : index * 0.1,
+              type: reduced ? undefined : 'spring',
               stiffness: 260,
               damping: 25,
             }}
             whileHover={{
               backgroundColor: theme === 'dark' ? '#3D3D3D' : '#EBEBEB',
               borderColor: theme === 'dark' ? '#4D4D4D' : '#D0D0D0',
-              transform: prefersReducedMotion ? undefined : 'translateX(4px)',
+              transform: reduced ? undefined : 'translateX(4px)',
             }}
             whileTap={{ scale: 0.98 }}
             role="button"

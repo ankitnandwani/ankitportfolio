@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { motion } from '@/src/components/motion';
+import { motion, useReducedMotion } from '@/src/components/motion';
 import { Button } from '@/src/components/ui/Button';
 
 interface ContactFormErrorProps {
@@ -28,10 +28,7 @@ export function ContactFormError({
   onDismiss,
   isSubmitting = false,
 }: ContactFormErrorProps) {
-  const prefersReducedMotion = React.useMemo(
-    () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    []
-  );
+  const reduced = useReducedMotion();
 
   const containerStyle: React.CSSProperties = {
     display: 'flex',
@@ -92,9 +89,9 @@ export function ContactFormError({
 
   return (
     <motion.div
-      initial={prefersReducedMotion ? {} : { opacity: 0, y: 10 }}
-      animate={prefersReducedMotion ? {} : { opacity: 1, y: 0 }}
-      transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
+      initial={reduced ? {} : { opacity: 0, y: 10 }}
+      animate={reduced ? {} : { opacity: 1, y: 0 }}
+      transition={{ duration: reduced ? 0 : 0.2 }}
       role="alert"
       aria-live="assertive"
       style={containerStyle}

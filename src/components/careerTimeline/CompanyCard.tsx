@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { Card } from '@/src/components/ui/Card';
 import { useTheme } from '@/design/themeContext';
-import { motion, AnimatePresence } from '@/src/components/motion';
+import { motion, AnimatePresence, useReducedMotion } from '@/src/components/motion';
 import { CareerTimelineEntry } from '@/src/data/careerTimeline';
 
 interface CompanyCardProps {
@@ -34,7 +34,7 @@ export const CompanyCard = ({ entry, index }: CompanyCardProps) => {
       })
     : 'Present';
 
-  const reducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = useReducedMotion();
   const toggleExpanded = () => {
     setExpanded((prev) => !prev);
   };
@@ -117,7 +117,7 @@ export const CompanyCard = ({ entry, index }: CompanyCardProps) => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={reducedMotion ? { duration: 0 } : { duration: 0.2 }}
+            transition={reduced ? { duration: 0 } : { duration: 0.2 }}
             className="overflow-hidden"
           >
             <div className="p-3 sm:p-4 md:p-5 border-t border-zinc-200 dark:border-zinc-800 space-y-4">

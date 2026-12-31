@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { motion } from '@/src/components/motion';
+import React from 'react';
+import { motion, useReducedMotion } from '@/src/components/motion';
 import { testimonials } from '@/src/data/testimonials';
 import { TestimonialCard } from './TestimonialCard';
 import { useTheme } from '@/design/themeContext';
@@ -24,23 +24,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
   const { getThemeTokens } = useTheme();
   const tokens = getThemeTokens();
 
-  // Hook to detect if user prefers reduced motion
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    }
-    return false;
-  });
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handleChange = (event: MediaQueryListEvent) => {
-      setPrefersReducedMotion(event.matches);
-    };
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
+  const reduced = useReducedMotion();
 
   // If no testimonials data, return null to hide the entire section
   if (!data || data.length === 0) {
@@ -86,14 +70,14 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
         {/* Testimonials Grid */}
         <motion.div
           className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
-          initial={prefersReducedMotion ? undefined : containerVariants.hidden}
-          animate={prefersReducedMotion ? undefined : containerVariants.show}
+          initial={reduced ? undefined : containerVariants.hidden}
+          animate={reduced ? undefined : containerVariants.show}
         >
           {data.map((testimonial) => (
             <motion.div
               key={testimonial.id}
-              initial={prefersReducedMotion ? undefined : itemVariants.hidden}
-              animate={prefersReducedMotion ? undefined : itemVariants.show}
+              initial={reduced ? undefined : itemVariants.hidden}
+              animate={reduced ? undefined : itemVariants.show}
             >
               <TestimonialCard testimonial={testimonial} />
             </motion.div>

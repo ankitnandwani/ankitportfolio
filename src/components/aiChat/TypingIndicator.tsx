@@ -3,6 +3,7 @@
 import React from 'react';
 
 import '@/src/components/motion/motion.css';
+import { useReducedMotion } from '@/src/components/motion';
 
 interface TypingIndicatorProps {
   theme: 'light' | 'dark';
@@ -17,6 +18,7 @@ interface TypingIndicatorProps {
  * The rule of the reduced motion of PRD §131 is honoured by the CSS.
  */
 export function TypingIndicator({ theme }: TypingIndicatorProps) {
+  const reduced = useReducedMotion();
   const containerStyle: React.CSSProperties = {
     display: 'flex',
     alignItems: 'center',

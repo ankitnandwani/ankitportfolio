@@ -16,5 +16,5 @@ test('the module of the site is the only place where the library is imported', a
   const { readFile } = await import('node:fs/promises');
   const source = await readFile(new URL('./index.ts', import.meta.url), 'utf8');
 
-  assert.match(source, /export \{ motion, AnimatePresence \} from 'framer-motion';/);
+  assert.match(source, /export \{ motion, AnimatePresence, useReducedMotion \} from 'framer-motion';/);
 });

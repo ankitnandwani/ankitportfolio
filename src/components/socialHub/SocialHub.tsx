@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Card } from '@/src/components/ui/Card';
-import { motion } from '@/src/components/motion';
+import { motion, useReducedMotion } from '@/src/components/motion';
 import { socialLinks } from '@/src/data/socialLinks';
 
 // Import icons from react-icons
@@ -46,23 +46,7 @@ interface SocialHubProps {
 }
 
 export const SocialHub = ({ className = '' }: SocialHubProps) => {
-  // Hook to detect if user prefers reduced motion
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    }
-    return false;
-  });
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handleChange = (event: MediaQueryListEvent) => {
-      setPrefersReducedMotion(event.matches);
-    };
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
+  const reduced = useReducedMotion();
 
   // Animation variants
   const hoverVariant = {
@@ -92,7 +76,7 @@ export const SocialHub = ({ className = '' }: SocialHubProps) => {
           <>
             {socialLinks.map((link) => {
               const Icon = iconMap[link.platform] || FiLinkedin; // fallback
-              const motionProps = prefersReducedMotion
+              const motionProps = reduced
                 ? {}
                 : {
                     whileHover: hoverVariant.whileHover,
@@ -106,8 +90,8 @@ export const SocialHub = ({ className = '' }: SocialHubProps) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Visit Ankit's ${link.label} profile`}
-                  initial={prefersReducedMotion ? undefined : entranceVariant.hidden}
-                  animate={prefersReducedMotion ? undefined : entranceVariant.show}
+                  initial={reduced ? undefined : entranceVariant.hidden}
+                  animate={reduced ? undefined : entranceVariant.show}
                   {...motionProps}
                   className="
                     flex flex-col items-center justify-center p-4 bg-background
