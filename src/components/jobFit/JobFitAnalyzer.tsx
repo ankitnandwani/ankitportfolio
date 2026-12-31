@@ -2,6 +2,7 @@
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { useTheme } from '@/design/themeContext';
+import { coloursOf } from '@/design/themes/colours';
 import { Button } from '@/src/components/ui/Button';
 import { Card } from '@/src/components/ui/Card';
 import { TypingIndicator } from '@/src/components/aiChat/TypingIndicator';
@@ -27,6 +28,7 @@ type AnalyzerState =
  */
 export function JobFitAnalyzer() {
   const { theme } = useTheme();
+  const colours = coloursOf(theme);
   const prefersReducedMotion = React.useMemo(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     []
@@ -147,7 +149,7 @@ export function JobFitAnalyzer() {
   const subtitleStyle: React.CSSProperties = {
     fontSize: '1rem',
     lineHeight: 1.6,
-    color: theme === 'dark' ? '#9E9E9E' : '#616161',
+    color: colours.mutedForeground,
     margin: 0,
     maxWidth: 600,
     marginLeft: 'auto',
@@ -200,7 +202,7 @@ export function JobFitAnalyzer() {
   const charCountStyle: React.CSSProperties = {
     fontSize: '0.75rem',
     color: isWithinLimits
-      ? (theme === 'dark' ? '#757575' : '#9E9E9E')
+      ? colours.mutedForeground
       : (theme === 'dark' ? '#EF5350' : '#C62828'),
     textAlign: 'right',
     display: 'flex',
@@ -210,7 +212,7 @@ export function JobFitAnalyzer() {
 
   const limitTextStyle: React.CSSProperties = {
     fontSize: '0.75rem',
-    color: theme === 'dark' ? '#757575' : '#9E9E9E',
+    color: colours.mutedForeground,
   };
 
   const buttonContainerStyle: React.CSSProperties = {
@@ -254,7 +256,7 @@ export function JobFitAnalyzer() {
   const errorTextStyle: React.CSSProperties = {
     fontSize: '0.9375rem',
     lineHeight: 1.6,
-    color: theme === 'dark' ? '#FFAB40' : '#C62828',
+    color: theme === 'dark' ? colours.accent : '#C62828',
     margin: 0,
   };
 

@@ -114,7 +114,6 @@ export const SocialHub = ({ className = '' }: SocialHubProps) => {
                     rounded-md
                     border border-border/20
                     transition-transform duration-200
-                    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary
                     hover:shadow-md
                   "
                 >

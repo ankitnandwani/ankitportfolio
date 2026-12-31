@@ -78,7 +78,7 @@ export const TestimonialCard: React.FC<TestimonialCardProps> = ({
       whileTap={prefersReducedMotion ? undefined : hoverVariant.whileTap}
       whileFocus={prefersReducedMotion ? undefined : focusVariant.whileFocus}
       tabIndex={0}
-      className={`w-full flex flex-col justify-between p-4 sm:p-5 md:p-6 transition-all ${className} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2`}
+      className={`w-full flex flex-col justify-between p-4 sm:p-5 md:p-6 transition-all ${className}`}
     >
       <Card
         elevation="md"

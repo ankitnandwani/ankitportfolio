@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { ChatMessage } from './hooks/useChatState';
+import { coloursOf } from '@/design/themes/colours';
 
 interface StreamingMessageProps {
   message: ChatMessage;
@@ -20,6 +21,7 @@ export function StreamingMessage({ message, theme }: StreamingMessageProps) {
     []
   );
   const [showCursor, setShowCursor] = useState(!prefersReducedMotion);
+  const colours = coloursOf(theme);
 
   // Blinking cursor animation
   useEffect(() => {
@@ -59,7 +61,7 @@ export function StreamingMessage({ message, theme }: StreamingMessageProps) {
     display: showCursor ? 'inline-block' : 'none',
     width: '2px',
     height: '1.2em',
-    backgroundColor: theme === 'dark' ? '#90CAF9' : '#0D47A1',
+    backgroundColor: colours.primary,
     animation: prefersReducedMotion ? 'none' : 'blink 1.06s infinite',
     marginLeft: 2,
     verticalAlign: 'text-bottom',
@@ -103,12 +105,15 @@ export function StreamingMessage({ message, theme }: StreamingMessageProps) {
           <code
             key={index}
             style={{
-              backgroundColor: theme === 'dark' ? '#3D3D3D' : '#E8E8E8',
+              // The chip of the code is the colour of the page in the light
+              // theme, so that the orange of the code can be read on it: the
+              // orange of the site was 2.28 on the grey of the chip.
+              backgroundColor: theme === 'dark' ? '#3D3D3D' : colours.background,
               padding: '2px 6px',
               borderRadius: 4,
               fontFamily: 'monospace',
               fontSize: '0.875em',
-              color: theme === 'dark' ? '#FFAB40' : '#FF6F00',
+              color: colours.accentText,
             }}
           >
             {part.slice(1, -1)}

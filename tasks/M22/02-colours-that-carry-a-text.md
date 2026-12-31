@@ -82,15 +82,28 @@ The numbers of the contrast, computed by the rule of M22.01:
 4. **The look is checked in the browser.** The task changes colours, and the owner looks at the cards of the projects and of the achievements before the change is kept. The design system has a page of its own (`/design-system`), and it is where the colours are looked at.
 5. **The rule is proved.** The old colour is put back on purpose, the run of the contrast fails and names the pair, and the file is put back. This is the way every rule of M21 was proved.
 
+## What the implementation changed
+
+The colour of the site stays the colour of the site, and **a second colour of the same family carries the text**. The orange of the borders and of the badges is still `#FF6F00`, and the orange of a text is `#B34E00`.
+
+- **`design/tokens.ts`** — the muted text is `#6B6B6B` instead of `#757575` (it is 4.89 on the surface and 5.11 on the panel of the cards, where the old grey was 4.22 and 4.41), and the design system has a colour of its own for the orange that carries a text, `accentText: '#B34E00'`
+- **`design/themes/dark.ts`** — the dark theme has a muted text of its own now, `#8A8A8A` (it kept the grey of the light theme, which was 3.62 on the surface of the dark theme), and the `accentText` of the dark theme is `#FFAB40`, the amber of the dark theme, which is already light enough to carry a text
+- **`design/contrast.ts`** (new) — the arithmetic of the colours: the relative luminance, the ratio, the mixture, and `readableOn`, the rule that says which of the colours of a theme a text can be written in on a filled colour
+- **`design/themes/colours.ts`** (new) — the colours of a theme asked by the name of the theme, and the colour of a text that is written on a filled colour. It is the one place where the name of a theme becomes the colours of that theme
+- **`src/lib/accessibility/contrast.ts`** — the rule reads the pairs of the new design system: the accent as a text is `accentText`, the badge of every colour of the design system is a pair of its own, and **the ratio is written down the way the tool of Lighthouse writes it, with the third decimal cut off**, so that the two agree on every number and not only on the two of the orange
+- **`src/lib/accessibility/literals.ts`** (new) — the rule that a colour of the design system is not written in a component as a value. It holds the colours that the milestone moved, and the old values as well: a colour of before that comes back is a failure of the rule
+- **`src/lib/accessibility/repo.mts`** (new) — the walking of the repository, which the three rules that read the source share
+- **The components** — the accent that carries a text (`professionalSnapshot` and `AchievementCard`) reads `accentText`; the badge of the featured work of `ProjectCard` and of `AchievementCard`, and the badge of the design system, write the colour of their text with the rule of `readableOn`, so that every colour of the design system can carry a text; the muted text of the forms, of the chat and of the job fit reads the muted of the theme; the orange of the code of the chat is `accentText`, and the chip of the code is the colour of the page in the light theme, so that the orange can be read on it
+
 ## Acceptance Criteria
 
-- The rule of the contrast of M22.01 passes, and it names every pair of the design system that carries a text
-- Every pair that carries a text reaches 4.5, or 3.0 for a large text, in both themes
-- The accent that the borders and the badges use keeps the value it has today, unless the owner decided otherwise in writing
-- The colour that carries a text is a token of the design system, and no component writes a colour of the site a second time
-- The audit of the contrast of Lighthouse fails on no page any more
-- The rule of the contrast fails, with the name of the pair, when the old colour is put back
-- The lint is clean, the typecheck is clean, and the build succeeds, and the owner has looked at the cards in the browser
+- The rule of the contrast of M22.01 passes, and it names every pair of the design system that carries a text. **Met**: the rule reads thirty-eight pairs — the text, the muted text, the accent text and the primary on the three surfaces of the two themes, and the badge of every colour of the design system — and **none of them fails**. The name of the pair is in the failure, with the two numbers
+- Every pair that carries a text reaches 4.5, or 3.0 for a large text, in both themes. **Met**: the smallest ratio of the thirty-eight pairs is **4.81**, the accent text on the surface of the light theme
+- The accent that the borders and the badges use keeps the value it has today, unless the owner decided otherwise in writing. **Met**: `tokens.colors.accent` is still `#FF6F00`, and the stripe of the featured work and the badge of the featured work are still that orange
+- The colour that carries a text is a token of the design system, and no component writes a colour of the site a second time. **Met**: the colour is `tokens.colors.accentText`, and the rule of `literals.ts` finds **no colour of the design system written as a value in a component**. Fourteen places wrote one before the task — the orange and the grey of the site in the chat, in the forms and in the page of the error
+- The audit of the contrast of Lighthouse fails on no page any more. **Met**: the audit of the accessibility was measured again on the six pages of the site, and the audit `color-contrast` **passes on all of them**. It failed on five of the six before the task
+- The rule of the contrast fails, with the name of the pair, when the old colour is put back. **Met**: the test of the rule keeps the three pairs of the site of before — the grey on the surface, the orange on the panel and the white on the orange — and the rule names each one of them with its number
+- The lint is clean, the typecheck is clean, and the build succeeds, and the owner has looked at the cards in the browser. **Met**: lint clean with 0 errors and the same 58 warnings; typecheck clean; the build succeeds; the budget of the size holds with 54 measures, 54 rules and 0 failures. **The look of the cards is the one thing that is left to the owner**, and the pages of the projects, of the resume and of the design system were opened and read in the browser in the light theme and in the dark one
 
 ## Testing Requirements
 

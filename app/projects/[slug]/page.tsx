@@ -4,8 +4,8 @@ import { notFound } from 'next/navigation';
 import { projectsData } from '@/src/data/projects';
 import ProjectDetailContent from './project-detail-content';
 
-export const generateMetadata = async ({ params }: { params: { slug: string } }) => {
-  const { slug } = params;
+export const generateMetadata = async ({ params }: { params: Promise<{ slug: string }> }) => {
+  const { slug } = await params;
   
   // Find project by slug (id field)
   const project = projectsData.find((p) => p.id === slug);
@@ -21,8 +21,8 @@ export const generateMetadata = async ({ params }: { params: { slug: string } })
   );
 };
 
-export default function ProjectDetailPage({ params }: { params: { slug: string } }) {
-  const { slug } = params;
+export default async function ProjectDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
   
   // Find project by slug (id field)
   const project = projectsData.find((p) => p.id === slug);

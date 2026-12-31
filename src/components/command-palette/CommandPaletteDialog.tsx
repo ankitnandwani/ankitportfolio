@@ -195,7 +195,6 @@ export const CommandPaletteDialog = ({ onClose, className = '' }: CommandPalette
                         className={`
                               w-full px-4 py-3 rounded-lg bg-surface/80 backdrop-blur-support
                               border border-border/50 text-text/90 placeholder-text/50
-                              focus:outline-none focus:ring-2 focus:ring-primary/20
                               transition-all duration-200
                             `}
                         value={searchTerm}

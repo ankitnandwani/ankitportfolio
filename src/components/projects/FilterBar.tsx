@@ -49,7 +49,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           onClick: () => onFilterChange(option.value),
           role: 'radio',
           'aria-checked': isActive,
-          className: 'px-4 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary',
+          className: 'px-4 py-2',
           children: option.label
         };
         return (

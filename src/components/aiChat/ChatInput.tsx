@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useRef, useCallback, useState } from 'react';
+import { coloursOf } from '@/design/themes/colours';
 
 interface ChatInputProps {
   onSendMessage: (message: string) => void;
@@ -25,6 +26,7 @@ export function ChatInput({
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [value, setValue] = useState('');
   const [height, setHeight] = useState(48);
+  const colours = coloursOf(theme);
   const prefersReducedMotion = React.useMemo(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     []
@@ -69,7 +71,7 @@ export function ChatInput({
 
   const charCountStyle: React.CSSProperties = {
     fontSize: '0.625rem',
-    color: theme === 'dark' ? '#757575' : '#9E9E9E',
+    color: colours.mutedForeground,
     textAlign: 'right',
     paddingRight: 4,
   };

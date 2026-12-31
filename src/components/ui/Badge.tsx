@@ -2,6 +2,7 @@ import React, { forwardRef, ReactNode } from 'react';
 // @ts-expect-error TS7016
 import { Components } from '@cred/neopop-web';
 import { useTheme } from '../../../design/themeContext';
+import { textOn } from '../../../design/themes/colours';
 
 interface BadgeProps extends React.ComponentPropsWithRef<typeof Components.Tag> {
   /**
@@ -36,10 +37,11 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
     const tokens = getThemeTokens();
     // Get the color value for background
     const bgColor = tokens.colors[variant] || tokens.colors.primary;
-    // For text color, we'll use contrast based on background - simplify: use text token for light backgrounds, surface for dark
-    // For now, we'll use text color on light backgrounds, and background color on dark backgrounds? 
-    // Actually, we need to ensure contrast. Let's just use text color for simplicity and assume variant colors are dark enough.
-    const textColor = tokens.colors.text;
+    // For text color, we'll use contrast based on background: the badge can
+    // paint any colour of the design system, and the text that is written on
+    // it is the one of the two colours of the theme that can be read on it.
+    // The text of the theme on the primary of the theme was 1.86.
+    const textColor = textOn(bgColor, tokens.colors);
     
     // Map size to Tailwind classes for padding and text size
     const spacingValue = tokens.spacing[size];

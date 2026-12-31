@@ -75,7 +75,7 @@ export const ProfessionalSnapshot = ({
               }}
             >
               <div 
-                style={{ color: tokens.colors.accent }}
+                style={{ color: tokens.colors.accentText }}
                 className="text-2xl md:text-3xl font-bold mb-2"
               >
                 {data.domains.length}
@@ -127,7 +127,7 @@ export const ProfessionalSnapshot = ({
               }}
             >
               <div 
-                style={{ color: tokens.colors.accent }}
+                style={{ color: tokens.colors.accentText }}
                 className="text-2xl md:text-3xl font-bold mb-2"
               >
                 CLOUD + CI/CD

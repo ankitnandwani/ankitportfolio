@@ -1,99 +1,17 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import { checkComponentMotion, checkStylesheetMotion } from './motion.ts';
 import type { SourceFile } from './source.ts';
-
-/**
- * The root of the repository.
- */
-const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-
-/**
- * The folders of the site that are read by the rule.
- */
-const SOURCE_DIRS = ['app', 'src'];
-
-/**
- * The folders of the site that the rule does not read.
- *
- * The rule reads the words of the site, and the words of the rule are the
- * words of the site too: the folder of the rules is left out, the same way
- * the folder of the rules of the performance is left out.
- */
-const SKIPPED_DIRS = ['src/lib/accessibility', 'src/lib/performance'];
-
-/**
- * Lists the files of a folder, and of the folders under it.
- *
- * @param directory The folder to walk.
- * @returns The paths of the files.
- */
-function listFiles(directory: string): string[] {
-  const files: string[] = [];
-
-  for (const entry of readdirSync(directory)) {
-    const full = path.join(directory, entry);
-
-    if (statSync(full).isDirectory()) {
-      files.push(...listFiles(full));
-      continue;
-    }
-
-    files.push(full);
-  }
-
-  return files;
-}
-
-/**
- * Reads the files of the site that the rule reads.
- *
- * @param extensions The endings of the files that are read.
- * @returns The files and their source.
- */
-function readSiteFiles(extensions: string[]): SourceFile[] {
-  const files: SourceFile[] = [];
-
-  for (const directory of SOURCE_DIRS) {
-    for (const file of listFiles(path.join(REPO_ROOT, directory))) {
-      if (!extensions.some((extension) => file.endsWith(extension))) {
-        continue;
-      }
-
-      const relative = path.relative(REPO_ROOT, file).split(path.sep).join('/');
-
-      if (SKIPPED_DIRS.some((skipped) => relative.startsWith(skipped))) {
-        continue;
-      }
-
-      if (/\.(test|spec)\./.test(relative)) {
-        continue;
-      }
-
-      files.push({ file: relative, source: readFileSync(file, 'utf8') });
-    }
-  }
-
-  return files;
-}
+import { readFiles, readSiteFiles } from './repo.mts';
 
 /**
  * The stylesheets of the site.
  */
-const STYLESHEETS: SourceFile[] = [
-  {
-    file: 'app/globals.css',
-    source: readFileSync(path.join(REPO_ROOT, 'app/globals.css'), 'utf8'),
-  },
-  {
-    file: 'src/components/motion/motion.css',
-    source: readFileSync(path.join(REPO_ROOT, 'src/components/motion/motion.css'), 'utf8'),
-  },
-];
+const STYLESHEETS: SourceFile[] = readFiles([
+  'app/globals.css',
+  'src/components/motion/motion.css',
+]);
 
 test('an animation that the rule of the reduced motion does not turn off is a failure', () => {
   const failures = checkStylesheetMotion([

@@ -5,15 +5,25 @@
  * for a ratio of 4.5 between a text of the ordinary size and the surface it
  * stands on, and a ratio of 3 for a text of the large size.
  *
- * The rule is a computation, and the computation is in this file: the
- * relative luminance and the ratio are twenty lines, they are the same in
- * every implementation, and the repository does not take a dependency for
- * them.
+ * The rule is a computation, and the computation is in
+ * `design/contrast.ts`: the relative luminance and the ratio are twenty lines,
+ * they are the same in every implementation, and the repository does not take a
+ * dependency for them. The rule reads the pairs of the design system and
+ * checks them.
  *
  * The pairs of the design system are read from the tokens of the site, so
  * that the rule follows the colours when they change. The surfaces are the
  * ones the site paints on: the background of the page, the surface of the
  * design system, and the panel of the cards of the site.
+ *
+ * There are two kinds of pairs. The first one is a text of the design system
+ * on a surface of the site: the text, the muted text, the accent as a text
+ * and the primary. The second one is a text on a filled colour of the design
+ * system: the badge of the cards of the projects and of the achievements, and
+ * the badge of the design system, which paints any colour of the design
+ * system. The colour that is written on a filled colour is the one of the two
+ * colours of the theme that can be read on it, and that is the rule the
+ * components follow.
  *
  * The rule of the focus and the rule of the motion are in the same folder,
  * and the three of them are read by the tests of the repository.
@@ -21,6 +31,10 @@
 
 import { tokens } from '../../../design/tokens.ts';
 import { darkTheme } from '../../../design/themes/dark.ts';
+import { textOn } from '../../../design/themes/colours.ts';
+import { blend, contrastRatio, relativeLuminance, writtenRatio } from '../../../design/contrast.ts';
+
+export { blend, contrastRatio, relativeLuminance, writtenRatio };
 
 /**
  * The size of a text, and the ratio that WCAG 2.2 asks of it.
@@ -85,97 +99,6 @@ const PANEL_LIGHT = '#FAFAFA';
 const PANEL_DARK = blend('#18181B', darkTheme.colors.background, 0.5);
 
 /**
- * Reads the colour of a hexadecimal colour of six digits.
- *
- * @param colour The colour, with or without the `#`.
- * @returns The three parts of the colour, from 0 to 255.
- * @throws When the colour is not a colour of six digits.
- */
-function readHex(colour: string): [number, number, number] {
-  const hex = colour.trim().replace('#', '');
-
-  if (!/^[0-9a-fA-F]{6}$/.test(hex)) {
-    throw new Error(`Not a colour of six digits: ${colour}`);
-  }
-
-  return [
-    parseInt(hex.slice(0, 2), 16),
-    parseInt(hex.slice(2, 4), 16),
-    parseInt(hex.slice(4, 6), 16),
-  ];
-}
-
-/**
- * Writes a colour of three parts.
- *
- * @param parts The three parts of the colour, from 0 to 255.
- * @returns The colour, in the way it is written in the tokens of the site.
- */
-function writeHex(parts: [number, number, number]): string {
-  const hex = parts.map((part) => Math.round(part).toString(16).padStart(2, '0')).join('');
-
-  return `#${hex.toUpperCase()}`;
-}
-
-/**
- * Mixes two colours, the first one over the second one.
- *
- * It is the rule of the colours that are see-through: a panel of half of the
- * colour of the zinc over the background of the card is the colour that the
- * text stands on.
- *
- * @param foreground The colour that is on top.
- * @param background The colour that is under it.
- * @param alpha How much of the foreground is there, from 0 to 1.
- * @returns The colour of the mixture.
- */
-export function blend(foreground: string, background: string, alpha: number): string {
-  const top = readHex(foreground);
-  const bottom = readHex(background);
-
-  return writeHex([
-    top[0] * alpha + bottom[0] * (1 - alpha),
-    top[1] * alpha + bottom[1] * (1 - alpha),
-    top[2] * alpha + bottom[2] * (1 - alpha),
-  ]);
-}
-
-/**
- * The relative luminance of a colour, the way WCAG 2.2 defines it.
- *
- * @param colour The colour, with or without the `#`.
- * @returns The luminance, from 0 (black) to 1 (white).
- */
-export function relativeLuminance(colour: string): number {
-  const parts = readHex(colour);
-
-  const channels = parts.map((part) => {
-    const value = part / 255;
-
-    return value <= 0.03928 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
-  });
-
-  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
-}
-
-/**
- * The contrast of two colours.
- *
- * @param foreground The colour of the text.
- * @param background The colour that the text stands on.
- * @returns The ratio, from 1 to 21.
- */
-export function contrastRatio(foreground: string, background: string): number {
-  const first = relativeLuminance(foreground);
-  const second = relativeLuminance(background);
-
-  const lighter = Math.max(first, second);
-  const darker = Math.min(first, second);
-
-  return (lighter + 0.05) / (darker + 0.05);
-}
-
-/**
  * The ratio that a text of the given size needs.
  *
  * @param size The size of the text.
@@ -205,8 +128,8 @@ export function designSystemPairs(): ColourPair[] {
 
   for (const surface of surfaces) {
     for (const theme of [
-      { name: 'the light theme', colours: light },
-      { name: 'the dark theme', colours: dark },
+      { name: 'the light theme' as const, colours: light },
+      { name: 'the dark theme' as const, colours: dark },
     ]) {
       const background = theme.name === 'the light theme' ? surface.light : surface.dark;
 
@@ -225,8 +148,8 @@ export function designSystemPairs(): ColourPair[] {
       });
 
       pairs.push({
-        name: `the accent on ${surface.name} in ${theme.name}`,
-        foreground: theme.colours.accent,
+        name: `the accent text on ${surface.name} in ${theme.name}`,
+        foreground: theme.colours.accentText,
         background,
         size: 'normal',
       });
@@ -235,6 +158,23 @@ export function designSystemPairs(): ColourPair[] {
         name: `the primary on ${surface.name} in ${theme.name}`,
         foreground: theme.colours.primary,
         background,
+        size: 'normal',
+      });
+    }
+  }
+
+  // The filled colours of the design system: the badge of the cards of the
+  // projects and of the achievements, and the badge of the design system,
+  // which paints any colour of the design system.
+  for (const theme of [
+    { name: 'the light theme' as const, colours: light },
+    { name: 'the dark theme' as const, colours: dark },
+  ]) {
+    for (const [name, colour] of Object.entries(theme.colours)) {
+      pairs.push({
+        name: `the text of the badge on the ${name} in ${theme.name}`,
+        foreground: textOn(colour, theme.colours),
+        background: colour,
         size: 'normal',
       });
     }
@@ -261,11 +201,11 @@ export function checkContrast(pairs: ColourPair[]): ContrastFailure[] {
         name: pair.name,
         foreground: pair.foreground,
         background: pair.background,
-        ratio: Number(ratio.toFixed(2)),
+        ratio: writtenRatio(ratio),
         required,
         size: pair.size,
         note:
-          `the contrast is ${ratio.toFixed(2)} and the text of this size needs ${required}. ` +
+          `the contrast is ${writtenRatio(ratio)} and the text of this size needs ${required}. ` +
           'A text that cannot be read is a text that is not there.',
       });
     }

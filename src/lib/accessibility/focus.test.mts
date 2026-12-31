@@ -1,99 +1,25 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import { checkFocus } from './focus.ts';
-import { readCssBlocks, readThemeColours, type SourceFile } from './source.ts';
-
-/**
- * The root of the repository.
- */
-const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-
-/**
- * The folders of the site that are read by the rule.
- */
-const SOURCE_DIRS = ['app', 'src'];
-
-/**
- * The folders of the site that the rule does not read.
- *
- * The rule reads the words of the site, and the words of the rule are the
- * words of the site too: the folder of the rules is left out, the same way
- * the folder of the rules of the performance is left out.
- */
-const SKIPPED_DIRS = ['src/lib/accessibility', 'src/lib/performance'];
-
-/**
- * Lists the files of a folder, and of the folders under it.
- *
- * @param directory The folder to walk.
- * @returns The paths of the files.
- */
-function listFiles(directory: string): string[] {
-  const files: string[] = [];
-
-  for (const entry of readdirSync(directory)) {
-    const full = path.join(directory, entry);
-
-    if (statSync(full).isDirectory()) {
-      files.push(...listFiles(full));
-      continue;
-    }
-
-    files.push(full);
-  }
-
-  return files;
-}
-
-/**
- * Reads the files of the site that the rule reads.
- *
- * @param extensions The endings of the files that are read.
- * @returns The files and their source.
- */
-function readSiteFiles(extensions: string[]): SourceFile[] {
-  const files: SourceFile[] = [];
-
-  for (const directory of SOURCE_DIRS) {
-    for (const file of listFiles(path.join(REPO_ROOT, directory))) {
-      if (!extensions.some((extension) => file.endsWith(extension))) {
-        continue;
-      }
-
-      const relative = path.relative(REPO_ROOT, file).split(path.sep).join('/');
-
-      if (SKIPPED_DIRS.some((skipped) => relative.startsWith(skipped))) {
-        continue;
-      }
-
-      if (/\.(test|spec)\./.test(relative)) {
-        continue;
-      }
-
-      files.push({ file: relative, source: readFileSync(file, 'utf8') });
-    }
-  }
-
-  return files;
-}
+import { contrastRatio } from '../../../design/contrast.ts';
+import { darkTheme } from '../../../design/themes/dark.ts';
+import { lightTheme } from '../../../design/themes/light.ts';
+import {
+  findVisibleFocusRules,
+  readCssBlocks,
+  readThemeColours,
+  type SourceFile,
+} from './source.ts';
+import { readFiles, readSiteFiles } from './repo.mts';
 
 /**
  * The stylesheets of the site.
  */
-const STYLESHEETS: SourceFile[] = [
-  {
-    file: 'app/globals.css',
-    source: readFileSync(path.join(REPO_ROOT, 'app/globals.css'), 'utf8'),
-  },
-  {
-    file: 'src/components/motion/motion.css',
-    source: readFileSync(path.join(REPO_ROOT, 'src/components/motion/motion.css'), 'utf8'),
-  },
-];
+const STYLESHEETS: SourceFile[] = readFiles([
+  'app/globals.css',
+  'src/components/motion/motion.css',
+]);
 
 test('the stylesheets of the site are read as blocks, and the rule of the reduced motion holds the rules', () => {
   const blocks = readCssBlocks(STYLESHEETS[0].source);
@@ -121,6 +47,29 @@ test('the theme of the site knows the colours that it declares', () => {
 
   assert.ok(colours.includes('background'));
   assert.ok(colours.includes('foreground'));
+});
+
+test('the shared outline has at least 3:1 contrast on every theme surface', () => {
+  const lightIndicator = lightTheme.colors.primary;
+  const darkIndicator = darkTheme.colors.primary;
+  const blocks = STYLESHEETS.flatMap((stylesheet) => readCssBlocks(stylesheet.source));
+  const lightThemeBlock = blocks.find((block) =>
+    block.declarations.includes('--focus-indicator:') && block.declarations.includes('#0d47a1')
+  );
+  const darkThemeBlock = blocks.find((block) =>
+    block.declarations.includes('--focus-indicator:') && block.declarations.includes('#90caf9')
+  );
+
+  assert.ok(lightThemeBlock?.declarations.includes(`--focus-indicator: ${lightIndicator.toLowerCase()}`));
+  assert.ok(darkThemeBlock?.declarations.includes(`--focus-indicator: ${darkIndicator.toLowerCase()}`));
+
+  for (const surface of [lightTheme.colors.background, lightTheme.colors.surface]) {
+    assert.ok(contrastRatio(lightIndicator, surface) >= 3, `${lightIndicator} on ${surface}`);
+  }
+
+  for (const surface of [darkTheme.colors.background, darkTheme.colors.surface]) {
+    assert.ok(contrastRatio(darkIndicator, surface) >= 3, `${darkIndicator} on ${surface}`);
+  }
 });
 
 test('a focus that is taken away and is not replaced is a failure', () => {
@@ -235,7 +184,7 @@ test('the stylesheets of the site that do not declare a focus that is seen are a
   assert.equal(noRule.length, 1);
 });
 
-test('the focus of the site of today is not seen, and the rule says where', () => {
+test('the shared focus rule covers the site and leaves no local removals behind', () => {
   const failures = checkFocus(readSiteFiles(['.tsx', '.ts']), STYLESHEETS);
 
   const counts: Record<string, number> = {};
@@ -244,14 +193,14 @@ test('the focus of the site of today is not seen, and the rule says where', () =
     counts[failure.kind] = (counts[failure.kind] ?? 0) + 1;
   }
 
-  // The state of the site on 2026-12-22. The theme of the site knows two
-  // colours today and the components ask for rings of a third one, and no
-  // stylesheet of the site declares a focus that is seen. The fix of it is
-  // the task M22.03, and this test is what becomes green then.
-  assert.deepEqual(counts, {
-    'no-focus-rule-in-the-site': 1,
-    'focus-colour-not-in-the-design-system': 3,
-    'focus-colour-not-generated': 8,
-    'focus-indicator-not-seen': 1,
-  });
+  assert.deepEqual(counts, {});
+});
+
+test('the shared focus rule is an offset outline at least two pixels wide', () => {
+  const rules = findVisibleFocusRules(STYLESHEETS);
+
+  assert.equal(rules.length, 1);
+  assert.equal(rules[0].selector, ':focus-visible');
+  assert.match(rules[0].declarations, /outline:\s*2px solid var\(--focus-indicator\)/);
+  assert.match(rules[0].declarations, /outline-offset:\s*2px/);
 });

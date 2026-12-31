@@ -66,7 +66,7 @@ export const CompanyCard = ({ entry, index }: CompanyCardProps) => {
         aria-expanded={expanded}
         aria-controls={detailsId}
         aria-label={`${expanded ? 'Collapse' : 'Expand'} details for ${entry.role} at ${entry.company}`}
-        className="w-full text-left flex items-center justify-between p-3 sm:p-4 min-h-[48px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary rounded-md select-none transition-colors"
+        className="w-full text-left flex items-center justify-between p-3 sm:p-4 min-h-[48px] cursor-pointer rounded-md select-none transition-colors"
       >
         <div className="flex-1 pr-2 min-w-0">
           <h3 

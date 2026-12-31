@@ -3,6 +3,7 @@
 import React from 'react';
 import { motion } from '@/src/components/motion';
 import { Button } from '@/src/components/ui/Button';
+import { coloursOf } from '@/design/themes/colours';
 
 interface ChatErrorProps {
   message: string;
@@ -23,6 +24,8 @@ export function ChatError({ message, theme, onRetry, onDismiss }: ChatErrorProps
     []
   );
 
+  const colours = coloursOf(theme);
+
   const containerStyle: React.CSSProperties = {
     display: 'flex',
     alignItems: 'center',
@@ -39,7 +42,7 @@ export function ChatError({ message, theme, onRetry, onDismiss }: ChatErrorProps
     backgroundColor: theme === 'dark' ? '#3D1A1A' : '#FDECEC',
     border: theme === 'dark' ? '1px solid #5D2A2A' : '1px solid #F5C6C6',
     borderRadius: 12,
-    color: theme === 'dark' ? '#FFAB40' : '#C62828',
+    color: theme === 'dark' ? colours.accent : '#C62828',
     maxWidth: '100%',
     width: '100%',
   };

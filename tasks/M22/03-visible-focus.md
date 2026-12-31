@@ -78,6 +78,14 @@ The rule of the focus that WCAG 2.2 asks for is two things: the focus is not rem
 - The whole site was walked with the keyboard in the browser and every focused element was seen
 - The lint is clean, the typecheck is clean, and the build succeeds
 
+## Implementation Status
+
+- **Shared indicator implemented:** `app/globals.css` has one `:focus-visible` outline, two pixels wide with a two-pixel offset. It reads `--focus-indicator`; the light and dark theme values match each theme’s primary token and reach at least 3:1 on both the background and surface.
+- **Controls use the shared rule:** local focus rings and `outline-none` utilities were removed from the components and page links. The rule is global, so native and custom focusable controls inherit it.
+- **Skip link fixed:** `.skip-link:focus-visible` reveals it explicitly. The old `focus:not-sr-only` utility did not win against the custom unlayered `.sr-only` rule.
+- **Rule and tests:** the repository focus check has no failures; tests cover the single outline, contrast against all four theme surfaces, the skip/link-compatible global rule, and the regression where an outline is removed without a replacement.
+- **Browser check:** the skip link and navigation focus were seen in light and dark mode; the mobile menu link focus was seen in dark mode. The full keyboard walk across all site controls, and direct chat and palette focus checks, are still pending. Do not mark this task complete until those manual checks and the production build pass.
+
 ## Testing Requirements
 
 - Automated: the test of the rule of the focus passes after the task and fails with the file and the line when a focus is removed without a replacement

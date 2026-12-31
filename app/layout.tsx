@@ -40,7 +40,7 @@ export default function RootLayout({
     <ThemeProvider>
       <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
         <body className="flex flex-col min-h-screen">
-          <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:top-0 focus:left-0 focus:z-50 focus:p-2">
+          <a href="#content" className="skip-link">
             Skip to main content
           </a>
           <NavigationBar />

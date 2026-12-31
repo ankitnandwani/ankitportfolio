@@ -3,6 +3,7 @@
 import React from 'react';
 import type { ChatMessage } from './hooks/useChatState';
 import { FeedbackButton } from './FeedbackButton';
+import { coloursOf } from '@/design/themes/colours';
 
 interface ChatMessageProps {
   message: ChatMessage;
@@ -18,6 +19,7 @@ interface ChatMessageProps {
  */
 export function ChatMessageComponent({ message, theme }: ChatMessageProps) {
   const isUser = message.role === 'user';
+  const colours = coloursOf(theme);
 
   const bubbleStyle: React.CSSProperties = {
     maxWidth: '85%',
@@ -72,12 +74,15 @@ export function ChatMessageComponent({ message, theme }: ChatMessageProps) {
           <code
             key={index}
             style={{
-              backgroundColor: theme === 'dark' ? '#3D3D3D' : '#E8E8E8',
+              // The chip of the code is the colour of the page in the light
+              // theme, so that the orange of the code can be read on it: the
+              // orange of the site was 2.28 on the grey of the chip.
+              backgroundColor: theme === 'dark' ? '#3D3D3D' : colours.background,
               padding: '2px 6px',
               borderRadius: 4,
               fontFamily: 'monospace',
               fontSize: '0.875em',
-              color: theme === 'dark' ? '#FFAB40' : '#FF6F00',
+              color: colours.accentText,
             }}
           >
             {part.slice(1, -1)}

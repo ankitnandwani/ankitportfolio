@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { useTheme } from '@/design/themeContext';
+import { coloursOf } from '@/design/themes/colours';
 import '@/src/components/motion/motion.css';
 import { AlignmentBars } from './AlignmentBars';
 import { Card } from '@/src/components/ui/Card';
@@ -31,6 +32,7 @@ export function JobFitResults({
   queryId,
 }: JobFitResultsProps) {
   const { theme } = useTheme();
+  const colours = coloursOf(theme);
   const prefersReducedMotion = React.useMemo(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     []
@@ -216,7 +218,7 @@ export function JobFitResults({
   const noticeStyle: React.CSSProperties = {
     fontSize: '0.8125rem',
     lineHeight: 1.6,
-    color: theme === 'dark' ? '#9E9E9E' : '#616161',
+    color: colours.mutedForeground,
     margin: 0,
   };
 

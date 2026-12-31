@@ -2,6 +2,7 @@
 
 import React, { forwardRef, useState, useCallback, useEffect, useRef } from 'react';
 import { useTheme } from '@/design/themeContext';
+import { coloursOf } from '@/design/themes/colours';
 
 interface InputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'onChange'> {
   label: string;
@@ -36,6 +37,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     ref
   ) => {
     const { theme } = useTheme();
+    const colours = coloursOf(theme);
     const prefersReducedMotion = React.useMemo(
       () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
       []
@@ -157,16 +159,14 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         ? theme === 'dark'
           ? '#EF5350'
           : '#C62828'
-        : theme === 'dark'
-        ? '#757575'
-        : '#9E9E9E',
+        : colours.mutedForeground,
       textAlign: 'right',
       paddingRight: 4,
     };
 
     const helperStyle: React.CSSProperties = {
       fontSize: '0.625rem',
-      color: theme === 'dark' ? '#757575' : '#9E9E9E',
+      color: colours.mutedForeground,
       marginTop: 2,
     };
 

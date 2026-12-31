@@ -109,22 +109,67 @@ test('the pairs of the design system are read from the tokens and they cover the
   assert.ok(dark.length > 0);
 });
 
-test('the design system of today does not reach the ratio that its text needs, and the rule says where', () => {
+test('every pair of the design system that carries a text reaches the ratio that its text needs', () => {
   const failures = checkContrast(designSystemPairs());
 
-  // The state of the site on 2026-12-22: the orange of the site and the
-  // muted text of the site do not reach the ratio that their text needs.
-  // The fix of it is the task M22.02, and this test is what becomes green
-  // then.
-  assert.equal(failures.length, 8);
-
-  const accent = failures.filter((failure) => failure.name.startsWith('the accent'));
-
-  assert.ok(accent.length > 0);
-  assert.equal(
-    accent.some(
-      (failure) => failure.name === 'the accent on the panel of the cards in the light theme'
+  // The state of the site on 2026-12-22: the orange of the site and the muted
+  // text of the site did not reach the ratio that their text needs, and the
+  // eight pairs of the rule were the proof of it. The fix of them is the task
+  // M22.02, and this test is what became green then.
+  assert.deepEqual(
+    failures.map(
+      (failure) =>
+        `${failure.name}: ${failure.foreground} on ${failure.background} is ${failure.ratio}`
     ),
-    true
+    []
   );
+});
+
+test('the pairs of the design system cover the two themes and the badge of every colour', () => {
+  const pairs = designSystemPairs();
+
+  assert.ok(pairs.some((pair) => pair.name.includes('the light theme')));
+  assert.ok(pairs.some((pair) => pair.name.includes('the dark theme')));
+  assert.ok(
+    pairs.some((pair) => pair.name === 'the text of the badge on the accent in the light theme')
+  );
+  assert.ok(
+    pairs.some((pair) => pair.name === 'the text of the badge on the accentText in the light theme')
+  );
+  assert.ok(
+    pairs.some(
+      (pair) => pair.name === 'the accent text on the panel of the cards in the light theme'
+    )
+  );
+});
+
+test('the colours of the site of before the task M22.02 are a failure of the rule, and the rule names them', () => {
+  const failures = checkContrast([
+    {
+      name: 'the muted text of the site on the surface',
+      foreground: '#757575',
+      background: '#F5F5F5',
+      size: 'normal',
+    },
+    {
+      name: 'the accent of the site on the panel of the cards',
+      foreground: '#FF6F00',
+      background: '#FAFAFA',
+      size: 'normal',
+    },
+    {
+      name: 'the white text on the badge of the accent',
+      foreground: '#FFFFFF',
+      background: '#FF6F00',
+      size: 'normal',
+    },
+  ]);
+
+  assert.equal(failures.length, 3);
+  assert.equal(failures[0].name, 'the muted text of the site on the surface');
+  assert.equal(failures[0].ratio, 4.22);
+  assert.equal(failures[1].name, 'the accent of the site on the panel of the cards');
+  assert.equal(failures[1].ratio, 2.67);
+  assert.equal(failures[2].name, 'the white text on the badge of the accent');
+  assert.equal(failures[2].ratio, 2.79);
 });

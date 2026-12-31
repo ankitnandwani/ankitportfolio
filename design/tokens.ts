@@ -4,8 +4,19 @@ export const tokens = {
     background: "#FFFFFF",
     surface: "#F5F5F5",
     text: "#212121",
-    mutedForeground: "#757575", // muted text for placeholders and disabled states
-    accent: "#FF6F00", // vibrant orange for accent
+    // The muted text is a text of the ordinary size, and it stands on the
+    // surface and on the panel of the cards: it is dark enough to be read on
+    // both of them. The grey of before, #757575, was 4.22 on the surface.
+    mutedForeground: "#6B6B6B",
+    // The accent is the colour of the site: the border of the cards, the
+    // stripe of the featured work and the badge of the featured work.
+    accent: "#FF6F00",
+    // The accent is not a text: it is 2.67 on the panel of the cards, where a
+    // text of the ordinary size needs 4.5. The accentText is the same orange
+    // of the same family, dark enough to carry a text on every surface of the
+    // light theme: 5.24 on the white, 5.02 on the panel and 4.81 on the
+    // surface.
+    accentText: "#B34E00",
   },
   spacing: {
     xxs: 2,

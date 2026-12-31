@@ -1,3 +1,10 @@
+## Unreleased – M22.03 in progress
+- Implemented the shared keyboard focus indicator in `app/globals.css`: one `:focus-visible` outline, two pixels wide, with a two-pixel offset and theme-specific primary colours that exceed 3:1 contrast on the background and surface.
+- Removed local focus rings and outline-removal utilities from controls and links. Added an explicit focused skip-link reveal style because the custom `.sr-only` rule overrode the previous Tailwind utility.
+- Extended the focus rule tests to check the single outline, contrast across all four theme surfaces, the whole source tree, and the missing-rule/removal regression. The full suite passes: 872 tests pass, 0 fail, 6 skipped.
+- Automated verification green: lint clean (0 errors, 58 pre-existing warnings), typecheck clean, production build succeeds.
+- The full keyboard walkthrough, direct chat and palette focus checks remain pending: they require a browser, which this environment does not have.
+
 ## [0.1.168] - 2026-12-22
 - Implemented M22.01 – Put the rules of the accessibility in the repository
 - **The three rules of the accessibility are in the repository, and the tests of the repository read them.** `src/lib/accessibility/contrast.ts` computes the ratio of WCAG 2.2 with no dependency — the relative luminance and the ratio are twenty lines — and it agrees with the tool of Lighthouse to the second decimal: the orange of the site on the panel of the cards is 2.67 in both. `src/lib/accessibility/focus.ts` reads the classes of the components and the stylesheets, `src/lib/accessibility/motion.ts` reads the stylesheets and the components, and `src/lib/accessibility/source.ts` is the reading of the source that the two rules of the source share

@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from '@/src/components/motion';
 import { Card } from '@/src/components/ui/Card';
 import { useTheme } from '@/design/themeContext';
+import { textOn } from '@/design/themes/colours';
 import { Achievement } from '@/src/data/achievements';
 
 export interface AchievementCardProps {
@@ -47,6 +48,9 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({
   const surfaceColor = tokens.colors.surface;
   const primaryColor = tokens.colors.primary;
   const accentColor = tokens.colors.accent;
+  // The accent is the border of the card, and the accent text is the orange
+  // that carries a text: the accent itself is 2.67 on the panel of the cards.
+  const accentTextColor = tokens.colors.accentText;
 
   const borderColor = achievement.featured ? accentColor : primaryColor;
 
@@ -117,7 +121,7 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({
               <span
                 style={{
                   backgroundColor: accentColor,
-                  color: '#FFFFFF',
+                  color: textOn(accentColor, tokens.colors),
                 }}
                 className="inline-block px-2 py-0.5 text-xs font-bold uppercase tracking-wider rounded shadow-sm"
               >
@@ -147,7 +151,7 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({
             {/* Problem */}
             <div className="p-3 rounded bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200/80 dark:border-zinc-800">
               <h4
-                style={{ color: accentColor }}
+                style={{ color: accentTextColor }}
                 className="text-xs font-bold uppercase tracking-wider mb-1"
               >
                 Challenge / Problem
@@ -179,7 +183,7 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({
             {/* Outcome */}
             <div className="p-3 rounded bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-200/80 dark:border-zinc-800">
               <h4
-                style={{ color: accentColor }}
+                style={{ color: accentTextColor }}
                 className="text-xs font-bold uppercase tracking-wider mb-1"
               >
                 Outcome & Impact

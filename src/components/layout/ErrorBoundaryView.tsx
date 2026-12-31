@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import { tokens } from '@/design/tokens';
+import { darkTheme } from '@/design/themes/dark';
 
 /**
  * The page that a boundary of the site shows to a visitor.
@@ -50,17 +51,17 @@ const LIGHT_COLOURS = {
   primary: tokens.colors.primary,
   accent: tokens.colors.accent,
   border: '#E0E0E0',
-  onPrimary: '#FFFFFF',
+  onPrimary: tokens.colors.background,
 };
 
 const DARK_COLOURS = {
-  background: '#121212',
-  surface: '#1E1E1E',
-  text: '#E0E0E0',
-  primary: '#90CAF9',
-  accent: '#FFAB40',
+  background: darkTheme.colors.background,
+  surface: darkTheme.colors.surface,
+  text: darkTheme.colors.text,
+  primary: darkTheme.colors.primary,
+  accent: darkTheme.colors.accent,
   border: '#333333',
-  onPrimary: '#121212',
+  onPrimary: darkTheme.colors.background,
 };
 
 /**

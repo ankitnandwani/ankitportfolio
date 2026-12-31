@@ -10,8 +10,17 @@ export const darkTheme = {
     background: "#121212",
     surface: "#1E1E1E",
     text: "#E0E0E0",
+    // The dark theme had no muted of its own and kept the grey of the light
+    // one, which was 3.62 on the surface of the dark theme. The grey of the
+    // dark theme is a lighter one: 5.43 on the background, 4.83 on the
+    // surface and 5.28 on the panel of the cards.
+    mutedForeground: "#8A8A8A",
     primary: "#90CAF9", // lighter blue for contrast on dark background
     accent: "#FFAB40", // lighter orange
+    // The orange of the dark theme is already light enough to carry a text:
+    // 9.95 on the background, 8.85 on the surface and 9.68 on the panel. It
+    // is the accentText of the dark theme for that reason.
+    accentText: "#FFAB40",
   },
   elevation: {
     none: "0 0 #0000",

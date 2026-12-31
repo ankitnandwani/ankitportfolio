@@ -18,7 +18,7 @@ export const Footer = () => {
           <nav className="flex items-center gap-6 text-sm text-muted-foreground" aria-label="Footer navigation">
             <Link
               href="/contact"
-              className="hover:text-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 rounded"
+              className="hover:text-foreground transition-colors rounded"
             >
               Contact
             </Link>

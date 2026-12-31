@@ -7,6 +7,7 @@ import { Project } from '@/src/data/projects';
 import { fetchGitHubRepoData } from '@/src/lib/githubService';
 import type { GitHubRepoData } from '@/src/lib/types';
 import { tokens as tokensObj } from '@/design/tokens';
+import { textOn } from '@/design/themes/colours';
 
 interface ProjectCardProps {
   /**
@@ -61,7 +62,7 @@ export default function ProjectCard({
 
   return (
     <article
-      className={`project-card w-full flex flex-col justify-between p-4 sm:p-5 md:p-6 ${className} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary`}
+      className={`project-card w-full flex flex-col justify-between p-4 sm:p-5 md:p-6 ${className}`}
     >
       <Card
         elevation="md"
@@ -99,7 +100,7 @@ export default function ProjectCard({
               <span
                 style={{
                   backgroundColor: accentColor,
-                  color: '#FFFFFF',
+                  color: textOn(accentColor, tokens.colors),
                 }}
                 className="inline-block px-2 py-0.5 text-xs font-bold uppercase tracking-wider rounded shadow-sm"
               >
@@ -276,7 +277,7 @@ export default function ProjectCard({
                   backgroundColor: surfaceColor,
                   color: textColor,
                 }}
-                className="inline-flex items-center px-4 py-2 rounded font-medium text-sm border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary"
+                className="inline-flex items-center px-4 py-2 rounded font-medium text-sm border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800/20 transition-colors"
               >
                 <span className="mr-2">GitHub</span>
                 {/* Simple GitHub icon placeholder */}
@@ -296,7 +297,7 @@ export default function ProjectCard({
                   backgroundColor: surfaceColor,
                   color: textColor,
                 }}
-                className="inline-flex items-center px-4 py-2 rounded font-medium text-sm border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary"
+                className="inline-flex items-center px-4 py-2 rounded font-medium text-sm border border-zinc-200 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800/20 transition-colors"
               >
                 <span className="mr-2">Live Demo</span>
                 {/* Simple external link icon placeholder */}
