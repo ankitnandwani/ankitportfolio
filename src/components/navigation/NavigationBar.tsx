@@ -20,7 +20,7 @@ export const NavigationBar = () => {
   const pathname = usePathname();
 
   return (
-    <nav className="bg-background/80 backdrop-blur-support border-border/50">
+    <nav className="bg-background/80 backdrop-blur-support border-border/50" aria-label="Main navigation">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between py-4">
           {/* Desktop menu */}
