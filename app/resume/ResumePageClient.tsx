@@ -14,6 +14,15 @@ export const ResumePageClient: React.FC = () => {
     <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
       <ResponsiveContainer>
         <main className="flex flex-1 w-full flex-col items-center justify-between">
+          <header className="mb-12">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
+              Resume
+            </h1>
+            <p className="text-zinc-600 dark:text-zinc-400 text-lg max-w-2xl mx-auto">
+              The interactive resume of Ankit Nandwani: experience, skills,
+              education, certifications and achievements.
+            </p>
+          </header>
           <ResumeSummary />
           <ResumeExperience />
           <ResumeEducation />

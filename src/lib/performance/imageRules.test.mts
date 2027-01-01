@@ -25,6 +25,80 @@ test('a raw picture fails the rule', () => {
   assert.equal(failures[0].line, 2);
 });
 
+test('a raw picture without an alt fails the rule', () => {
+  const failures = checkPictures([
+    {
+      file: 'src/components/hero/Hero.tsx',
+      source: [
+        'export function Hero() {',
+        '  return <img src="/hero.png" />;',
+        '}',
+      ].join('\n'),
+    },
+  ]);
+
+  assert.equal(failures.length, 2);
+  const altFailure = failures.find((failure) => failure.note.includes('without an alt'));
+  assert.ok(altFailure, 'the rule reports a picture without an alt');
+  assert.equal(altFailure!.file, 'src/components/hero/Hero.tsx');
+  assert.equal(altFailure!.line, 2);
+});
+
+test('a raw picture with an empty alt does not fail the alt rule', () => {
+  const failures = checkPictures([
+    {
+      file: 'src/components/hero/Hero.tsx',
+      source: [
+        'export function Hero() {',
+        '  return <img src="/hero.png" alt="" aria-hidden="true" />;',
+        '}',
+      ].join('\n'),
+    },
+  ]);
+
+  assert.equal(failures.length, 1);
+  assert.ok(
+    !failures.some((failure) => failure.note.includes('without an alt')),
+    'a picture with an empty alt passes the alt rule'
+  );
+});
+
+test('a picture of next/image without an alt fails the rule', () => {
+  const failures = checkPictures([
+    {
+      file: 'src/components/project/Card.tsx',
+      source: [
+        "import Image from 'next/image';",
+        'export function Card() {',
+        '  return <Image src="/project.png" width={800} height={600} />;',
+        '}',
+      ].join('\n'),
+    },
+  ]);
+
+  assert.equal(failures.length, 1);
+  const altFailure = failures.find((failure) => failure.note.includes('does not carry an alt'));
+  assert.ok(altFailure, 'the rule reports a next/image without an alt');
+  assert.equal(altFailure!.file, 'src/components/project/Card.tsx');
+  assert.equal(altFailure!.line, 3);
+});
+
+test('a picture of next/image with an alt passes the alt rule', () => {
+  const failures = checkPictures([
+    {
+      file: 'src/components/project/Card.tsx',
+      source: [
+        "import Image from 'next/image';",
+        'export function Card() {',
+        '  return <Image src="/project.png" alt="A project" width={800} height={600} />;',
+        '}',
+      ].join('\n'),
+    },
+  ]);
+
+  assert.equal(failures.length, 0);
+});
+
 test('a picture of next/image with its sizes passes the rule', () => {
   const failures = checkPictures([
     {
