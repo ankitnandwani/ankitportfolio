@@ -2,15 +2,15 @@
 
 ## Current Phase
 
-- Implementation
+- Planning
 
 ## Current Milestone
 
-- M22 – Accessibility (ROADMAP Milestone 22). The task specifications are written (see tasks/M22/), eight of them: M22.01, M22.02, M22.03, M22.04, M22.05, M22.06, M22.07 and M22.08. **M22.01 through M22.07 are implemented with automated checks green; M22.08 is implemented and verified — the audit with axe found zero critical violations, meeting the definition of done of the milestone.** All eight tasks are complete. The target is WCAG 2.2 AA of PRD §71, and the definition of done is no critical accessibility violation. The first finding, the contrast of the orange of the design system, is fixed: the accessibility score is 100 on the six pages of the site and the audit of the contrast of Lighthouse passes on all of them. The milestone before it, M21 – Performance Optimisation, is implemented and verified and is complete: the owner accepted its numbers on 2026-12-22, because the site opens well for the traffic it will have — the pages are prerendered files, the answer of the document takes 10 ms, and on a normal connection the home page has a performance score of 100 and an LCP of 0.4 s
+- M23 – Security Audit (ROADMAP Milestone 23). The task specifications are written (see tasks/M23/), eleven of them: M23.01, M23.02, M23.03, M23.04, M23.05, M23.06, M23.07, M23.08, M23.09, M23.10 and M23.11. **No implementation code has been written yet; the milestone is in planning.** The target is a robust security posture: no XSS, no injection, no API key exposure, rate limiting on all state-changing routes, CSRF protection where applicable, no prompt injection, no PII leakage, database security, and security headers including CSP. PRD §80 lists the security requirements; PRD §132 lists the audit items; PRD §105 requires a dedicated adversarial test suite for prompt injection.
 
 ## Next Task
 
-- M22.08 – The audit with axe and with a screen reader (implementation complete, committed, automated checks green; the audit found zero critical violations, meeting the definition of done of the milestone; manual screen-reader walkthrough pending — requires a browser, which this environment does not have). All tasks of M22 are complete. The next milestone is M23 – Security Audit.
+- M23.01 – Security headers and CSP (task specification written; awaiting implementation. The next code task is M23.01.)
 
 ## Status
 
