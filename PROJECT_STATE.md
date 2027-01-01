@@ -2,15 +2,15 @@
 
 ## Current Phase
 
-- Planning
+- Implementation
 
 ## Current Milestone
 
-- M23 – Security Audit (ROADMAP Milestone 23). The task specifications are written (see tasks/M23/), eleven of them: M23.01, M23.02, M23.03, M23.04, M23.05, M23.06, M23.07, M23.08, M23.09, M23.10 and M23.11. **No implementation code has been written yet; the milestone is in planning.** The target is a robust security posture: no XSS, no injection, no API key exposure, rate limiting on all state-changing routes, CSRF protection where applicable, no prompt injection, no PII leakage, database security, and security headers including CSP. PRD §80 lists the security requirements; PRD §132 lists the audit items; PRD §105 requires a dedicated adversarial test suite for prompt injection.
+- M23 – Security Audit (ROADMAP Milestone 23). The task specifications are written (see tasks/M23/), eleven of them: M23.01 through M23.11. **M23.01 is implemented with automated checks green.** M23.01 adds security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) and a `Content-Security-Policy` to `next.config.ts`, and ten new tests in `src/lib/security/securityHeaders.test.mts` verify each header and directive. M23.02 through M23.11 are waiting. The target is a robust security posture: no XSS, no injection, no API key exposure, rate limiting on all state-changing routes, CSRF protection where applicable, no prompt injection, no PII leakage, database security, and security headers including CSP. PRD §80 lists the security requirements; PRD §132 lists the audit items; PRD §105 requires a dedicated adversarial test suite for prompt injection.
 
 ## Next Task
 
-- M23.01 – Security headers and CSP (task specification written; awaiting implementation. The next code task is M23.01.)
+- M23.02 – API key exposure audit (task specification written; awaiting implementation. M23.01 is complete: security headers and CSP are added to `next.config.ts`, and ten new tests in `src/lib/security/securityHeaders.test.mts` verify them. The next code task is M23.02.)
 
 ## Status
 
