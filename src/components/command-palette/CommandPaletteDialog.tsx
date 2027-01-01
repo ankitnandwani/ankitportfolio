@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useRef, useEffect, KeyboardEvent } from 'react';
+import React, { useCallback, useEffect, useRef, KeyboardEvent, useState } from 'react';
 import { useClickOutside } from '@/src/hooks/useClickOutside';
 import { motion, AnimatePresence, useReducedMotion } from '@/src/components/motion';
 import { COMMAND_ITEMS } from './commandItems';
@@ -57,12 +57,20 @@ interface CommandPaletteDialogProps {
  * and the animation of the library. It is loaded when the palette is opened
  * for the first time, and the key that opens it stays in the first load of
  * every page.
+ *
+ * The palette is a modal surface: when it opens the focus moves into the
+ * search input, the focus is held inside it while it is open, the Escape key
+ * always lets it out and gives the focus back to the element that had it, and
+ * every command closes the palette when it is chosen. The surface and the
+ * search input are named for readers of the screen, and the list of commands
+ * is a listbox whose chosen option is announced.
  */
 export const CommandPaletteDialog = ({ onClose, className = '' }: CommandPaletteDialogProps) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(-1);
   const paletteRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const previousActiveElement = useRef<HTMLElement | null>(null);
   const reduced = useReducedMotion();
 
   // Compute filtered items based on search term
@@ -70,55 +78,26 @@ export const CommandPaletteDialog = ({ onClose, className = '' }: CommandPalette
     return COMMAND_ITEMS.filter(item => fuzzyMatch(term, item.label));
   };
 
-  // Filtered items computed via getFilteredItems helper
-
-  // Update selected index when search term changes
-  // This is handled in the onChange handler of the search input
-
-  // Focus input when palette opens
+  // Open the palette: remember where the focus was, then move it into the
+  // search input.
   useEffect(() => {
-    requestAnimationFrame(() => {
+    previousActiveElement.current = document.activeElement as HTMLElement;
+    const timer = setTimeout(() => {
       inputRef.current?.focus();
       // Select all text in input
       inputRef.current?.select();
-    });
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
-  // Handle keydown events within the palette
-  const handleKeyDown = (event: KeyboardEvent) => {
-    const filtered = getFilteredItems(searchTerm);
-
-    switch (event.key) {
-      case 'Escape':
-        event.preventDefault();
-        onClose();
-        break;
-
-      case 'ArrowDown':
-        event.preventDefault();
-        if (filtered.length === 0) return;
-        setSelectedIndex(prev =>
-          prev >= filtered.length - 1 ? 0 : prev + 1
-        );
-        break;
-
-      case 'ArrowUp':
-        event.preventDefault();
-        if (filtered.length === 0) return;
-        setSelectedIndex(prev =>
-          prev <= 0 ? filtered.length - 1 : prev - 1
-        );
-        break;
-
-      case 'Enter':
-        event.preventDefault();
-        if (selectedIndex >= 0 && selectedIndex < filtered.length) {
-          const item = filtered[selectedIndex];
-          executeCommand(item);
-        }
-        break;
-    }
-  };
+  // Close the palette: give the focus back to the element that had it before
+  // the palette opened.
+  useEffect(() => {
+    return () => {
+      previousActiveElement.current?.focus();
+      previousActiveElement.current = null;
+    };
+  }, []);
 
   // Execute command based on item type
   const executeCommand = (item: CommandItem) => {
@@ -152,6 +131,66 @@ export const CommandPaletteDialog = ({ onClose, className = '' }: CommandPalette
     }
   };
 
+  // Handle keydown events within the palette
+  const handleKeyDown = useCallback(
+    (event: KeyboardEvent) => {
+      const filtered = getFilteredItems(searchTerm);
+
+      switch (event.key) {
+        case 'Escape':
+          event.preventDefault();
+          onClose();
+          break;
+
+        case 'ArrowDown':
+          event.preventDefault();
+          if (filtered.length === 0) return;
+          setSelectedIndex((prev: number) =>
+            prev >= filtered.length - 1 ? 0 : prev + 1
+          );
+          break;
+
+        case 'ArrowUp':
+          event.preventDefault();
+          if (filtered.length === 0) return;
+          setSelectedIndex((prev: number) =>
+            prev <= 0 ? filtered.length - 1 : prev - 1
+          );
+          break;
+
+        case 'Enter':
+          event.preventDefault();
+          if (selectedIndex >= 0 && selectedIndex < filtered.length) {
+            const item = filtered[selectedIndex];
+            executeCommand(item);
+          }
+          break;
+
+        case 'Tab':
+          // Trap focus inside the palette: cycle between the search input and
+          // the list of commands.
+          event.preventDefault();
+          const palette = paletteRef.current;
+          if (!palette) return;
+          const focusable = palette.querySelectorAll<HTMLElement>(
+            '[role="option"], input, button, [href]'
+          );
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            last?.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            first?.focus();
+          }
+          break;
+
+        default:
+          break;
+      }
+    },
+    [searchTerm, selectedIndex, onClose, executeCommand]
+  );
+
   // Handle click outside to close
   const handleClickOutside = () => {
     onClose();
@@ -159,6 +198,7 @@ export const CommandPaletteDialog = ({ onClose, className = '' }: CommandPalette
 
   useClickOutside(paletteRef, handleClickOutside);
 
+  const filtered = getFilteredItems(searchTerm);
   return (
     <>
       {/* Portal would be better but for simplicity we'll render in place with fixed positioning */}
@@ -173,6 +213,9 @@ export const CommandPaletteDialog = ({ onClose, className = '' }: CommandPalette
               animate="open"
               onKeyDown={handleKeyDown}
               tabIndex={-1} // Make div focusable for keyboard events
+              role="dialog"
+              aria-label="Command palette"
+              aria-modal="true"
             >
               <div className="bg-background/80 backdrop-blur-support border-border/50">
                 <div className="max-w-xl mx-auto py-6">
@@ -193,6 +236,7 @@ export const CommandPaletteDialog = ({ onClose, className = '' }: CommandPalette
                         ref={inputRef}
                         type="text"
                         placeholder="Search commands..."
+                        aria-label="Search commands"
                         className={`
                               w-full px-4 py-3 rounded-lg bg-surface/80 backdrop-blur-support
                               border border-border/50 text-text/90 placeholder-text/50
@@ -214,17 +258,23 @@ export const CommandPaletteDialog = ({ onClose, className = '' }: CommandPalette
 
                     {/* Command list */}
                     <div className="flex-1 min-h-0">
-                      {getFilteredItems(searchTerm).length === 0 ? (
+                      {filtered.length === 0 ? (
                         <div className="flex items-center justify-center py-8 text-text/50">
                           No commands found
                         </div>
                       ) : (
-                        <ul className="space-y-1">
-                          {getFilteredItems(searchTerm).map((item, index) => {
+                        <ul
+                          role="listbox"
+                          aria-label="Commands"
+                          className="space-y-1"
+                        >
+                          {filtered.map((item, index) => {
                             const isSelected = index === selectedIndex;
                             return (
                               <li
                                 key={item.label || index}
+                                role="option"
+                                aria-selected={isSelected}
                                 onClick={() => {
                                   setSelectedIndex(index);
                                   executeCommand(item);
@@ -237,6 +287,7 @@ export const CommandPaletteDialog = ({ onClose, className = '' }: CommandPalette
                                       : `hover:bg-muted hover:text-text/90`}
                                     transition-all duration-150
                                   `}
+                                tabIndex={isSelected ? 0 : -1}
                               >
                                 {/* Icon placeholder */}
                                 <div className="flex-shrink-0 h-8 w-8 flex items-center justify-center rounded-md bg-primary/10 text-primary">

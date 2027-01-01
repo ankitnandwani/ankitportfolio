@@ -95,11 +95,16 @@ export function ContactForm({ onSubmit }: ContactFormProps) {
   });
 
   const firstInvalidRef = useRef<HTMLInputElement | HTMLTextAreaElement | null>(null);
+  const errorRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (formState.submitStatus === 'error' && firstInvalidRef.current) {
-      firstInvalidRef.current.focus();
-      firstInvalidRef.current = null;
+    if (formState.submitStatus === 'error') {
+      if (firstInvalidRef.current) {
+        firstInvalidRef.current.focus();
+        firstInvalidRef.current = null;
+      } else if (errorRef.current) {
+        errorRef.current.focus();
+      }
     }
   }, [formState.submitStatus]);
 
@@ -234,6 +239,7 @@ export function ContactForm({ onSubmit }: ContactFormProps) {
 
         {formState.submitStatus === 'error' && (
           <ContactFormError
+            ref={errorRef}
             theme={theme}
             errorType={getErrorType(formState.submitError)}
             message={formState.submitError}

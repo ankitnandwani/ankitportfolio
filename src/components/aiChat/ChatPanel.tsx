@@ -96,6 +96,9 @@ export function ChatPanel({
         onClose();
         return;
       }
+      // The focus trap applies only while the panel is modal (on the phone).
+      // On the desktop the panel is not modal, so Tab must leave it normally.
+      if (!isMobile) return;
       if (event.key !== 'Tab') return;
 
       const panel = panelRef.current;
@@ -115,7 +118,7 @@ export function ChatPanel({
         firstElement?.focus();
       }
     },
-    [isOpen, onClose]
+    [isOpen, isMobile, onClose]
   );
 
   if (!isOpen) return null;
