@@ -1,4 +1,6 @@
-## Unreleased – M22.05 in progress
+## Unreleased – M22.05 complete, CI pipeline fixed
+- Fixed the CI pipeline typecheck failure: the accessibility source files that the tracked code imports were never committed (`design/themes/colours.ts`, `design/contrast.ts`, `src/lib/accessibility/repo.mts`, `src/lib/accessibility/literals.ts`, plus their test files). They are now tracked so `tsc --noEmit` passes on a clean checkout.
+- Pipeline verification green: `tsc --noEmit` clean, full suite 882 pass / 0 fail / 6 skipped, lint 0 errors (61 pre-existing warnings), production build succeeds.
 - Implemented the shared keyboard focus indicator in `app/globals.css`: one `:focus-visible` outline, two pixels wide, with a two-pixel offset and theme-specific primary colours that exceed 3:1 contrast on the background and surface.
 - Removed local focus rings and outline-removal utilities from controls and links. Added an explicit focused skip-link reveal style because the custom `.sr-only` rule overrode the previous Tailwind utility.
 - Extended the focus rule tests to check the single outline, contrast across all four theme surfaces, the whole source tree, and the missing-rule/removal regression. The full suite passes: 872 tests pass, 0 fail, 6 skipped.
